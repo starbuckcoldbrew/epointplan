@@ -104,6 +104,14 @@ export const ASSUMPTIONS = {
   'Hoa hồng giới thiệu kéo nhà mới rẻ hơn quảng cáo: Tín hiệu đạt': ['30', 'Giống mục tiêu chi phí mỗi nhà kích hoạt.'],
   'Khách trả gói tháng cho chăm sóc điện: Tín hiệu đạt': ['10', 'Một trên mười khách đã đặt thợ chịu đăng ký trước.'],
   'Chủ khách sạn chịu đăng phòng giờ chót qua ePoint: Thử thế nào': ['10', 'Giống số khách sạn làm tay ở H2.'],
+  // Ba nguồn thu mới (6.1)
+  'CSKH AI: phí triển khai': ['150 triệu đồng mỗi khách', 'Mức thường gặp khi dựng trợ lý CSKH riêng cho một doanh nghiệp vừa: nối dữ liệu, soạn kịch bản, kiểm thử.'],
+  'CSKH AI: thuê bao tháng': ['20 triệu đồng', 'Gồm vận hành, cập nhật kịch bản và một mức lượt hỏi cố định mỗi tháng.'],
+  'CSKH AI: phí theo lượt': ['500 đồng mỗi lượt hỏi', 'Áp cho phần vượt mức trong gói, đủ bù chi phí gọi mô hình AI.'],
+  'Mini app EVN CSKH: phần Paytech giữ mỗi giao dịch': ['khoảng 1.000 đồng', 'Thấp hơn mức 1.500 đồng ở kênh ePoint vì phải chia với EVN.'],
+  'Mini app EVN CSKH: khách mở mini app mỗi tháng': ['30.000', 'Khoảng 3% của hơn 1 triệu người dùng EVN CSKH, nếu mini app nằm ở mục dịch vụ.'],
+  'Loyalty: phí tài trợ mỗi chiến dịch': ['50 triệu đồng', 'Bằng ngân sách giải bốc thăm một tháng; nhà tài trợ đổi lại được hiện trên màn trả tiền.'],
+  'Loyalty: phí merchant trên giá trị đổi điểm': ['3%', 'Mức phí hay gặp của chương trình điểm liên kết nhiều cửa hàng.'],
 };
 
 export const ASSUMPTION_NOTE = 'Giả định, chưa phải số thật';

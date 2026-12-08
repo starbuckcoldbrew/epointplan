@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/figures.css">
 <link rel="stylesheet" href="css/art.css">
 <link rel="stylesheet" href="css/graphics.css">
+<link rel="stylesheet" href="css/governance.css">
 <script type="module" src="js/doc.js"></script>
 </head>
 <body>
@@ -861,7 +862,7 @@
     <div class="chapter-art" aria-hidden="true"><img class="is-flat" src="img/art/revenue.webp" alt="" width="420" height="420" loading="lazy"></div>
   </header>
   <div class="prose">
-    <p>Ba dịch vụ có doanh thu trong H1, bắt đầu thu lệch nhau một tháng. Điểm và hoa hồng giới thiệu là chi phí, tính vào từng đơn.</p>
+    <p>Ba dịch vụ có doanh thu trong H1, bắt đầu thu lệch nhau một tháng. Điểm và hoa hồng giới thiệu là chi phí, tính vào từng đơn. Ba nguồn mới ở cuối phần chỉ tính doanh thu khi có hợp đồng.</p>
   </div>
   <figure class="rev-time full" aria-label="Tháng bắt đầu thu của từng nguồn">
     <div class="rt-grid">
@@ -926,10 +927,35 @@
       <p>Điểm là khoản nợ phải trả. Giá trị một điểm <span class="fill" data-fill="Giá trị một điểm">[cần điền]</span>; bên tài trợ; hạn dùng; ngân sách tối đa <span class="fill" data-fill="Ngân sách điểm tối đa">[cần điền]</span>.</p>
     </article>
     <article class="rev rev--cost">
-      <div class="rev-head"><img class="rev-icon" src="img/robot.webp" alt="" width="200" height="200" loading="lazy"><h4>AI tư vấn</h4><span class="chip">Không tính doanh thu riêng</span></div>
-      <p>Đo bằng tỷ lệ chuyển sang dịch vụ.</p>
+      <div class="rev-head"><img class="rev-icon" src="img/robot.webp" alt="" width="200" height="200" loading="lazy"><h4>AI tư vấn trong app</h4><span class="chip">Không tính doanh thu riêng</span></div>
+      <p>Đo bằng tỷ lệ chuyển sang dịch vụ. Bản bán cho doanh nghiệp là CSKH AI bên dưới.</p>
     </article>
   </div>
+  <h3 id="nguon-moi" data-toc="Ba nguồn thu mới"><span class="num">6.1</span>Ba nguồn thu mới, có điều kiện</h3>
+  <div class="prose">
+    <p>Ba nguồn này chưa nằm trong lịch thu ở Hình 16. Mỗi nguồn làm thử trước, chỉ ghi vào kế hoạch doanh thu khi có hợp đồng và biết ai trả tiền.</p>
+  </div>
+  <div class="revenue revenue--new full">
+    <article class="rev rev--new">
+      <div class="rev-head"><span class="rev-badge"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-chats-circle"></use></svg></span><h4>CSKH AI cho doanh nghiệp</h4><span class="chip chip--later">Làm thử trước</span></div>
+      <p>Bán trợ lý AI chăm sóc khách hàng, dựng từ AI đang chạy trong app, cho đơn vị điện và doanh nghiệp khác. Thu theo ba cách: phí triển khai, thuê bao tháng, hoặc theo lượt hỏi.</p>
+      <ul class="rev-ways" aria-label="Ba cách thu"><li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-wrench"></use></svg>Triển khai</li><li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-calendar-check"></use></svg>Thuê bao</li><li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-receipt"></use></svg>Theo lượt</li></ul>
+      <p class="assume"><b>Giả định</b>Phí triển khai <span class="fill" data-fill="CSKH AI: phí triển khai">[cần điền]</span>; thuê bao <span class="fill" data-fill="CSKH AI: thuê bao tháng">[cần điền]</span>; theo lượt <span class="fill" data-fill="CSKH AI: phí theo lượt">[cần điền]</span></p>
+    </article>
+    <article class="rev rev--new">
+      <div class="rev-head"><span class="rev-badge"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-arrows-clockwise"></use></svg></span><h4>Mini app hai chiều với EVN CSKH</h4><span class="chip chip--later">Cần EVN đồng ý</span></div>
+      <p>ePoint chạy như mini app trong EVN CSKH, và EVN CSKH dẫn khách sang ePoint. Khách dùng thợ, điện mặt trời, săn deal, trả tiền qua cổng Paytech và tích điểm loyalty.</p>
+      <p class="rev-warn"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-warning"></use></svg><span>Tính phần Paytech được giữ sau khi chia và trừ chi phí, không tính tổng tiền đi qua cổng.</span></p>
+      <p class="assume"><b>Giả định</b>Phần Paytech giữ mỗi giao dịch <span class="fill" data-fill="Mini app EVN CSKH: phần Paytech giữ mỗi giao dịch">[cần điền]</span>; khách mở mini app mỗi tháng <span class="fill" data-fill="Mini app EVN CSKH: khách mở mini app mỗi tháng">[cần điền]</span></p>
+    </article>
+    <article class="rev rev--new">
+      <div class="rev-head"><span class="rev-badge"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-hand-coins"></use></svg></span><h4>Loyalty: tài trợ và merchant</h4><span class="chip chip--later">Khi mô hình được duyệt</span></div>
+      <p>Thu từ nhà tài trợ chiến dịch (đối tác điện máy, ngân hàng) và từ merchant nhận đổi điểm. Ghi thành doanh thu riêng, không lấy để trừ chi phí điểm ở thẻ "Điểm, hạng, mời bạn".</p>
+      <ul class="rev-ways" aria-label="Hai bên trả tiền"><li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-megaphone"></use></svg>Nhà tài trợ</li><li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-storefront"></use></svg>Merchant</li></ul>
+      <p class="assume"><b>Giả định</b>Phí tài trợ mỗi chiến dịch <span class="fill" data-fill="Loyalty: phí tài trợ mỗi chiến dịch">[cần điền]</span>; phí merchant <span class="fill" data-fill="Loyalty: phí merchant trên giá trị đổi điểm">[cần điền]</span> giá trị đổi điểm</p>
+    </article>
+  </div>
+
   <div class="formula full">
     <span class="term term--result">Đóng góp mỗi đơn</span><span class="op">=</span>
     <span class="term">giá trị đơn × tỷ lệ ePoint giữ</span><span class="op">−</span>
@@ -996,11 +1022,132 @@
   </ul>
 </section>
 
-<!-- VIII. RỦI RO -->
-<section class="doc-section" data-toc="VIII. Rủi ro, câu hỏi mở" aria-labelledby="rui-ro">
+<!-- VIII. ĐIỀU HÀNH -->
+<section class="doc-section" data-toc="VIII. Điều hành" aria-labelledby="dieu-hanh">
   <header class="chapter">
     <div>
-      <h2 id="rui-ro"><span class="num">VIII.</span>Rủi ro, giả định, phụ thuộc, câu hỏi mở</h2>
+      <h2 id="dieu-hanh"><span class="num">VIII.</span>Điều hành: giao việc, theo dõi, chuyển cấp</h2>
+      <p class="chapter-tag">PM điều hành hằng ngày, COO lo mục tiêu và nguồn lực, CEO chỉ xử lý việc vượt thẩm quyền.</p>
+    </div>
+    <div class="chapter-art chapter-art--icon" aria-hidden="true"><svg class="ic"><use href="img/icons.svg#i-chart-line-up"></use></svg></div>
+  </header>
+
+  <h3 id="nam-ro" data-toc="Quy tắc 5 rõ"><span class="num">8.1</span>Quy tắc "5 rõ" cho mọi đầu việc</h3>
+  <div class="prose">
+    <p>Mỗi đầu việc quan trọng phải đủ năm thứ dưới đây. Ghi tên người làm và một ngày hạn chưa tính là đã giao việc.</p>
+  </div>
+  <ol class="five full">
+    <li><span class="five-n">1</span><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-target"></use></svg><b>Rõ mục tiêu</b><span>Phải đạt kết quả gì, cho mục tiêu nào?</span><q>Xong việc này thì được gì?</q></li>
+    <li><span class="five-n">2</span><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-user-focus"></use></svg><b>Rõ người chịu trách nhiệm</b><span>Một người chính, kèm các bên phối hợp.</span><q>Có vấn đề thì ai phải chủ động gỡ?</q></li>
+    <li><span class="five-n">3</span><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-map-trifold"></use></svg><b>Rõ cách làm</b><span>Các bước, thứ tự, việc nào chờ việc nào.</span><q>Bước trước phải xong gì?</q></li>
+    <li><span class="five-n">4</span><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-hourglass-medium"></use></svg><b>Rõ hạn và nguồn lực</b><span>Hạn có căn cứ; đủ người, tiền, quyền, có dự phòng.</span><q>Có đủ điều kiện để kịp hạn không?</q></li>
+    <li><span class="five-n">5</span><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-seal-check"></use></svg><b>Rõ nghiệm thu</b><span>Bằng chứng nào cho thấy đã đạt, ai xác nhận.</span><q>Khi nào được đóng việc?</q></li>
+  </ol>
+
+  <h3 id="dashboard" data-toc="Dashboard PM và COO"><span class="num">8.2</span>Điều hành trên dashboard riêng: PM và COO nhìn khác nhau</h3>
+  <div class="prose">
+    <p>Dashboard là nguồn số liệu điều hành chính, không phải nơi nhập báo cáo sau khi việc đã xong. Mỗi ô mở xuống được tới bằng chứng: văn bản, kết quả thử, số giao dịch. Dashboard ghi rõ lần cập nhật cuối; số không đổi chưa chắc là việc không đổi.</p>
+  </div>
+  <figure class="dash-pair full" aria-label="Dashboard của PM và của COO">
+    <div class="dash dash--pm">
+      <div class="dash-top"><span class="dash-dot"></span><span class="dash-dot"></span><span class="dash-dot"></span><b>Dashboard PM</b><small>điều hành hằng ngày</small></div>
+      <ul class="dash-list">
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-clock-countdown"></use></svg>Việc đến hạn hôm nay và trong 72 giờ</li>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-warning"></use></svg>Việc chậm, bị chặn, chưa có người làm</li>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-handshake"></use></svg>Việc chờ EVN hoặc đối tác trả lời</li>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-link-break"></use></svg>Việc của mảng này chờ mảng khác</li>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-check-circle"></use></svg>Việc chờ nghiệm thu</li>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-flag-banner"></use></svg>Vấn đề PM phải gỡ hoặc chuyển cấp</li>
+      </ul>
+    </div>
+    <div class="dash dash--coo">
+      <div class="dash-top"><span class="dash-dot"></span><span class="dash-dot"></span><span class="dash-dot"></span><b>Dashboard COO</b><small>điều hành theo mục tiêu</small></div>
+      <div class="dash-tiles">
+        <div class="dash-tile dash-tile--p0"><span>P0 · Dữ liệu điện ngày</span><b>Đúng hạn?</b><small>phê duyệt · kết nối · đối chiếu</small></div>
+        <div class="dash-tile"><span>Doanh thu</span><b>Chờ số nền</b><small>kế hoạch · thực tế · dự báo</small></div>
+        <div class="dash-tile"><span>Người dùng hoạt động</span><b>Chờ số nền</b><small>tuần · tháng · nguồn tăng</small></div>
+        <div class="dash-tile"><span>Quyết định, rủi ro</span><b>Theo dashboard</b><small>việc cần COO hoặc CEO</small></div>
+      </div>
+      <ul class="dash-list dash-list--small">
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-users-three"></use></svg>Trạng thái từng mảng và mốc quan trọng</li>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-scales"></use></svg>Nguồn lực, người quá tải, phụ thuộc lớn</li>
+      </ul>
+    </div>
+    <figcaption class="figcap">Hình 17. Hai dashboard dùng chung một nguồn số. Bố cục minh hoạ, chưa có số thật nên chưa điền.</figcaption>
+  </figure>
+
+  <h3 id="canh-bao" data-toc="Cảnh báo bốn mức"><span class="num">8.3</span>Cảnh báo bốn mức và chuyển cấp</h3>
+  <ul class="alerts full" aria-label="Bốn mức cảnh báo">
+    <li class="alert alert--red"><span class="alert-name">Đỏ</span><b>Nguy hiểm</b><p><span class="k">Khi</span>Nguy cơ trượt P0; mất điều kiện pháp lý hoặc dữ liệu; gián đoạn lớn chưa có phương án.</p><p><span class="k">Ai xử lý</span>PM báo COO ngay khi xác minh; COO quyết hoặc chuyển CEO trong ngày.</p></li>
+    <li class="alert alert--orange"><span class="alert-name">Cam</span><b>Có nguy cơ</b><p><span class="k">Khi</span>Việc trên đường găng chậm; phụ thuộc chưa gỡ trước mốc; thiếu hoặc quá tải người chủ chốt.</p><p><span class="k">Ai xử lý</span>PM và trưởng mảng có phương án trong ngày làm việc; quá quyền PM thì COO xử lý.</p></li>
+    <li class="alert alert--yellow"><span class="alert-name">Vàng</span><b>Nhắc</b><p><span class="k">Khi</span>Sắp đến hạn mà chưa có đầu ra, không cập nhật đúng kỳ, chưa có bằng chứng, đang chờ trả lời.</p><p><span class="k">Ai xử lý</span>Hệ thống tự nhắc người làm; PM kiểm và đôn đốc.</p></li>
+    <li class="alert alert--green"><span class="alert-name">Xanh</span><b>Đúng hướng</b><p><span class="k">Khi</span>Có bằng chứng tiến độ khớp kế hoạch, chưa thấy nguy cơ lớn.</p><p><span class="k">Ai xử lý</span>PM theo dõi; COO không cần vào.</p></li>
+  </ul>
+  <p class="callout-note full"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-timer"></use></svg><span><b>Hạn còn xa vẫn có thể là Đỏ</b> nếu thời gian tối thiểu để làm nốt các bước còn lại đã dài hơn thời gian còn lại. Việc chờ bên ngoài vẫn phải có người thúc, bước tiếp theo và ngày dự kiến có trả lời.</span></p>
+  <ol class="steps-line full" aria-label="Cách xử lý một vấn đề">
+    <li>Phát hiện</li><li>Xác minh</li><li>Đánh giá ảnh hưởng</li><li>Đề xuất phương án</li><li>Quyết đúng cấp</li><li>Thực hiện</li><li>Kiểm chứng</li><li>Đóng việc, cải tiến</li>
+  </ol>
+
+  <h3 id="nhip-hop" data-toc="Nhịp họp"><span class="num">8.4</span>Nhịp họp</h3>
+  <div class="prose">
+    <p>P0 là luồng dữ liệu điện hằng ngày từ EVN, việc ưu tiên số một vì cả lõi tần suất dựa vào nó. COO không cần dự mọi buổi kỹ thuật; mỗi cấp nhận đúng thông tin để quyết đúng lúc.</p>
+  </div>
+  <ul class="cadence full" aria-label="Bốn buổi họp định kỳ">
+    <li class="cad"><span class="cad-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-clock-countdown"></use></svg></span><div><b>Kiểm hằng ngày</b><small>PM chủ trì</small></div><span class="cad-freq cad-freq--daily">Mỗi ngày · 15 phút</span><p>Việc đến hạn, vấn đề, phụ thuộc, việc cần chuyển cấp.</p></li>
+    <li class="cad"><span class="cad-ic cad-ic--p0"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-lightning"></use></svg></span><div><b>Rà P0 dữ liệu điện</b><small>Chủ luồng dữ liệu và PM</small></div><span class="cad-freq cad-freq--daily">Mỗi ngày, tới khi dữ liệu chạy ổn</span><p>Tình trạng văn bản, kết nối, đường găng, bước tiếp theo.</p></li>
+    <li class="cad"><span class="cad-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-warning"></use></svg></span><div><b>Rà ngoại lệ với COO</b><small>COO chủ trì</small></div><span class="cad-freq cad-freq--event">Khi có việc vượt quyền · 15–30 phút</span><p>Quyết định, người xử lý, hạn, rủi ro còn lại. Không có ngoại lệ thì không họp.</p></li>
+    <li class="cad"><span class="cad-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-chart-line-up"></use></svg></span><div><b>Rà kinh doanh hằng tuần</b><small>COO, Kinh doanh, Product, PM</small></div><span class="cad-freq cad-freq--weekly">Mỗi tuần</span><p>Doanh thu, người dùng hoạt động, dịch vụ, việc cần điều chỉnh.</p></li>
+  </ul>
+
+  <h3 id="danh-gia-coo" data-toc="Đánh giá COO hai tầng"><span class="num">8.5</span>Đánh giá COO theo hai tầng</h3>
+  <div class="tiers full">
+    <section class="tier tier--1" aria-label="Tầng 1">
+      <span class="tier-k">Tầng 1</span>
+      <h4>Kết quả kinh doanh ePoint</h4>
+      <ul>
+        <li>Dữ liệu điện hằng ngày có đúng hạn và hợp lệ không</li>
+        <li>Điện 24/7, CSKH AI, mini app, điện mặt trời đạt mốc nào</li>
+        <li>Nguồn thu nào ra tiền thật</li>
+        <li>Người dùng hoạt động và mức dùng dịch vụ tăng ra sao</li>
+        <li>Chi phí, nguồn lực và hiệu quả tương ứng</li>
+      </ul>
+    </section>
+    <section class="tier tier--2" aria-label="Tầng 2">
+      <span class="tier-k">Tầng 2</span>
+      <h4>Hệ thống điều hành</h4>
+      <ul>
+        <li>Có người chịu trách nhiệm toàn trình, phân quyền đủ không</li>
+        <li>PM có tự điều hành bằng dashboard không</li>
+        <li>Vấn đề được cảnh báo trước hay chỉ thấy khi đã trễ</li>
+        <li>COO có bớt phải tự nhắc và làm thay không</li>
+        <li>Cách làm nào nhân rộng được sang dự án khác</li>
+      </ul>
+    </section>
+  </div>
+  <p class="callout-note full"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-scales"></use></svg><span>Nếu EVN duyệt chậm vì lý do ngoài tầm tay, xét riêng cách COO tổ chức, cảnh báo, chuyển cấp và các phương án đã làm. Không hạ mục tiêu P0 và không tính là đạt khi chưa nhận được dữ liệu thật.</span></p>
+
+  <h3 id="giao-viec" data-toc="Bản giao việc của CEO"><span class="num">8.6</span>Bản giao việc ngắn của CEO</h3>
+  <figure class="memo full" aria-label="Bản giao việc của CEO cho COO">
+    <div class="memo-head"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-newspaper"></use></svg><div><b>Gửi COO</b><small>Giao việc tổ chức ePoint, bản ngắn</small></div></div>
+    <p>Tôi đồng ý tổ chức ePoint theo hướng tổng thể, và yêu cầu triển khai thực chất theo bảy điểm:</p>
+    <ol class="memo-list">
+      <li><b>Dữ liệu điện là ưu tiên số một.</b> Chậm nhất 14/12 có lại dữ liệu điện hằng ngày, thông qua hợp tác điện mặt trời áp mái với EVNHN hoặc EVN, và đủ điều kiện để nhận, dùng dữ liệu hợp lệ. Tách đường phê duyệt với đường kết nối kỹ thuật; có người chịu trách nhiệm và chuyển cấp ngay khi có nguy cơ trễ.</li>
+      <li><b>Làm song song các dịch vụ:</b> Điện 24/7, CSKH AI, mini app hai chiều với EVN CSKH, điện mặt trời áp mái. Mỗi dịch vụ có mục tiêu, mô hình hợp tác, điều kiện và mốc riêng.</li>
+      <li><b>Kinh doanh ngay trong tháng 12.</b> Làm rõ nguồn thu từ điện mặt trời, Điện 24/7, thanh toán qua Paytech, loyalty, mini app. Chọn nguồn tập trung, nguồn giữ nguyên, nguồn còn thử; có mục tiêu doanh thu, người chịu trách nhiệm và nguồn lực có căn cứ.</li>
+      <li><b>Tăng người dùng hoạt động</b> bằng kênh tự nhiên gắn với nhu cầu thật; có KPI, số nền, người chịu trách nhiệm, cách theo dõi.</li>
+      <li><b>Dựng bộ máy trước khi làm:</b> PM toàn trình, chủ từng mảng, người dự phòng, nguồn lực, phân quyền theo "5 rõ".</li>
+      <li><b>Điều hành trên một dashboard:</b> mỗi việc có kết quả, người chịu trách nhiệm, hạn, phụ thuộc, bằng chứng; cảnh báo sớm và chuyển cấp đúng thẩm quyền. COO không phải tự đi nhắc từng việc.</li>
+      <li><b>Mốc kết quả:</b> 03/12 đủ kế hoạch và cách điều hành; 14/12 hạn bắt buộc cho dữ liệu điện; 31/12 đánh giá doanh thu, người dùng hoạt động và hiệu quả tổ chức.</li>
+    </ol>
+    <p class="memo-end">COO thiết kế tổ chức, chọn ưu tiên, bố trí nguồn lực, giao quyền và kiểm soát rủi ro; không làm thay PM và các trưởng bộ phận. ePoint vừa phải ra kết quả kinh doanh trong tháng 12, vừa thành mẫu điều hành dự án để nhân rộng cho cả công ty.</p>
+  </figure>
+</section>
+
+<!-- IX. RỦI RO -->
+<section class="doc-section" data-toc="IX. Rủi ro, câu hỏi mở" aria-labelledby="rui-ro">
+  <header class="chapter">
+    <div>
+      <h2 id="rui-ro"><span class="num">IX.</span>Rủi ro, giả định, phụ thuộc, câu hỏi mở</h2>
     </div>
     <div class="chapter-art" aria-hidden="true"><img src="img/shield.webp" alt="" width="238" height="290" loading="lazy"></div>
   </header>
@@ -1008,14 +1155,14 @@
     <p>Rủi ro lớn nhất nằm ở dữ liệu điện ngày từ EVN, vì cả lõi tần suất dựa vào nó. Phần dịch vụ (thợ, deal) được thiết kế để vẫn chạy khi dữ liệu này gián đoạn.</p>
   </div>
 
-  <h3 id="rui-ro-chinh" data-toc="Rủi ro"><span class="num">8.1</span>Rủi ro</h3>
+  <h3 id="rui-ro-chinh" data-toc="Rủi ro"><span class="num">9.1</span>Rủi ro</h3>
   <div class="prose">
     <p>Chín rủi ro xếp theo khả năng xảy ra và mức ảnh hưởng. Ô càng đậm càng cần theo dõi sát. Số trong chấm khớp với số trong bảng.</p>
   </div>
   <div class="full" data-render="risk-map"></div>
   <div class="full" data-render="risks"></div>
 
-  <h3 id="gia-dinh" data-toc="Giả định cần kiểm chứng"><span class="num">8.2</span>Giả định cần kiểm chứng, rủi ro nhất trước</h3>
+  <h3 id="gia-dinh" data-toc="Giả định cần kiểm chứng"><span class="num">9.2</span>Giả định cần kiểm chứng, rủi ro nhất trước</h3>
   <div class="table-wrap full"><table class="t t--compact">
     <thead><tr><th scope="col">Giả định</th><th scope="col">Thử thế nào</th><th scope="col">Tín hiệu đạt</th><th scope="col">Khi nào</th></tr></thead>
     <tbody>
@@ -1027,7 +1174,7 @@
     </tbody>
   </table></div>
 
-  <h3 id="phu-thuoc" data-toc="Phụ thuộc"><span class="num">8.3</span>Phụ thuộc</h3>
+  <h3 id="phu-thuoc" data-toc="Phụ thuộc"><span class="num">9.3</span>Phụ thuộc</h3>
   <ul class="icon-cards icon-cards--4 full">
     <li class="icon-card"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-lightning"></use></svg></span><b>EVN và các tổng công ty</b>Dữ liệu điện ngày, lịch cắt điện, đội dịch vụ sau công tơ. EVNHANOI nhận hơn 4.300 yêu cầu sửa sau công tơ từ đầu 2026; EVNHCMC thay dây từ 01/07/2026.</li>
     <li class="icon-card"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-solar-panel"></use></svg></span><b>Nhà lắp điện mặt trời, bên cho vay</b>Cho E solar.</li>
@@ -1038,7 +1185,7 @@
     <li class="icon-card"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-gavel"></use></svg></span><b>Pháp chế</b>Khuyến mại, hoa hồng giới thiệu, dữ liệu cá nhân, bảo hành dịch vụ.</li>
   </ul>
 
-  <h3 id="cau-hoi" data-toc="Câu hỏi mở"><span class="num">8.4</span>Câu hỏi mở</h3>
+  <h3 id="cau-hoi" data-toc="Câu hỏi mở"><span class="num">9.4</span>Câu hỏi mở</h3>
   <ol class="icon-cards icon-cards--2 questions full">
     <li class="icon-card"><span class="num-tag">01</span><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-chart-line-up"></use></svg></span><b>Số liệu</b>Số người mở app mỗi tháng và mỗi tuần hiện nay là bao nhiêu, trên bao nhiêu tài khoản đã liên kết mã điện?</li>
     <li class="icon-card"><span class="num-tag">02</span><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-lightning"></use></svg></span><b>Dữ liệu EVN</b>Sau khi EVN CSKH ra đời, ePoint còn được lấy dữ liệu điện ngày lâu dài không? Khi nào có dữ liệu EVNCPC, EVNNPC?</li>
