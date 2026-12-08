@@ -340,7 +340,7 @@
     <tbody>
       <tr><td>Khách hàng chính</td><td>Chủ hộ (người trả tiền điện và quyết định chi tiêu cho ngôi nhà) đã liên kết mã điện tại vùng EVNHANOI, EVNHCMC, EVNSPC; ưu tiên nhà riêng</td><td>Có dữ liệu điện theo ngày; nhà riêng có mái để lắp điện mặt trời và chủ hộ tự quyết định việc sửa điện</td><td><span class="fill">[cần điền]</span></td></tr>
       <tr><td>Khách hàng phụ</td><td>Hộ gia đình tại vùng EVNCPC, EVNNPC, chưa có dữ liệu điện theo ngày</td><td>Vẫn sử dụng được dịch vụ thợ điện, săn ưu đãi, giới thiệu bạn bè</td><td><span class="fill">[cần điền]</span></td></tr>
-      <tr><td>Chưa thuộc phạm vi ưu tiên H1</td><td>Doanh nghiệp, doanh nghiệp nhỏ và vừa</td><td>Ngoại trừ thử nghiệm với khách sạn ở H2</td><td></td></tr>
+      <tr><td>Chưa thuộc phạm vi ưu tiên H1</td><td>Doanh nghiệp, doanh nghiệp nhỏ và vừa</td><td></td><td></td></tr>
     </tbody>
   </table></div>
 
@@ -435,21 +435,23 @@
   <h3 id="ba-tang" data-toc="Ba tầng trên một nền tảng"><span class="num">3.6</span>Cấu trúc sản phẩm: ba tầng trên một nền tảng</h3>
   <div class="prose">
     <p>Tính năng tần suất cao giữ người dùng mỗi tuần, dịch vụ tạo doanh thu, Loyalty nối hai tầng và mang thêm người dùng mới. Đăng nhập và liên kết mã điện nằm ở tầng nền: khách cũ mở lại đúng nhà, khách mới chưa có mã vẫn thử được tư vấn điện, ước tính điện mặt trời, Điện 24/7 rồi liên kết ngay tại bước cần dữ liệu riêng.</p>
+    <p><b>Bốn dịch vụ trọng tâm của H1:</b> Grab thợ điện (Điện 24/7, bán gói thành viên), săn deal điện máy, điện mặt trời (E solar, lắp đặt nhanh) và bảo hiểm điện. Vé máy bay, khách sạn chỉ là gợi ý để khảo sát khách hàng, chưa làm trong H1. Khả năng khách cần ở mức tương đối: khách thấy săn deal thụ động ở điện máy có lợi thì mới muốn săn deal tự động ở mảng khác. Khảo sát cho thấy khách đã có nhu cầu thì mới triển khai.</p>
   </div>
   <figure class="layers full" aria-label="Ba tầng sản phẩm trên một nền">
     <div class="layer layer--reward"><h4>Chương trình Loyalty<small>Kết nối thói quen sử dụng với dịch vụ, thu hút người dùng mới</small></h4><p>Điểm, hạng thành viên, giới thiệu bạn bè nhận hoa hồng.</p></div>
     <div class="layer layer--service">
       <h4>Dịch vụ<small>Doanh thu</small></h4>
       <div class="services">
-        <div class="service"><img src="img/solar.webp" alt="" width="52" height="52" loading="lazy"><div><b>E solar</b>Tư vấn và lắp điện mặt trời áp mái</div></div>
-        <div class="service"><img src="img/toolbox.webp" alt="" width="52" height="52" loading="lazy"><div><b>Điện 24/7</b>Sửa điện tại nhà giá cố định, hồ sơ điện, vệ sinh điều hoà</div></div>
-        <div class="service"><img src="img/deal.webp" alt="" width="52" height="52" loading="lazy"><div><b>Săn ưu đãi</b>Thiết bị điện máy giá tốt</div></div>
-        <div class="service service--later"><img src="img/hotel.webp" alt="" width="52" height="52" loading="lazy"><div><b>Thử nghiệm H2</b>Khách sạn giờ chót, vé máy bay</div></div>
+        <div class="service"><img src="img/toolbox.webp" alt="" width="52" height="52" loading="lazy"><div><b>Grab thợ điện</b>Giá cố định, gói thành viên</div></div>
+        <div class="service"><img src="img/deal.webp" alt="" width="52" height="52" loading="lazy"><div><b>Săn deal điện máy</b>Báo khi món đang chờ giảm giá</div></div>
+        <div class="service"><img src="img/solar.webp" alt="" width="52" height="52" loading="lazy"><div><b>Điện mặt trời</b>E solar, lắp đặt nhanh</div></div>
+        <div class="service"><img src="img/shield.webp" alt="" width="52" height="52" loading="lazy"><div><b>Bảo hiểm điện</b>Khách tự tìm hiểu, ngoài luồng thanh toán</div></div>
+        <div class="service service--later"><img src="img/hotel.webp" alt="" width="52" height="52" loading="lazy"><div><b>Gợi ý khảo sát</b>Vé máy bay, khách sạn: chỉ làm khi khách đã có nhu cầu</div></div>
       </div>
     </div>
     <div class="layer layer--core"><h4>Tính năng tần suất cao: Điện của nhà<small>Lý do sử dụng hàng tuần</small></h4><p>Thanh toán tiền điện, theo dõi điện theo ngày, dự báo tiền điện tháng, ngân sách, cảnh báo, AI giải thích hoá đơn, tiết kiệm có thưởng, xếp hạng phường, ước tính CO₂.</p></div>
     <div class="layer layer--base"><h4>Nền tảng<small>Đo lường được và đáng tin cậy</small></h4><p>Dữ liệu điện hợp lệ, hệ thống đo lường hành vi, dashboard thời gian thực có AI, AI tư vấn trong từng luồng, yếu tố niềm tin (pháp nhân, bảo hành).</p></div>
-    <figcaption class="figcap">Hình 8. Ba tầng theo tần suất sử dụng. Bảo hiểm điện và cháy nổ, nếu có, là dịch vụ khách tự tìm hiểu trong mục Dịch vụ, không gắn vào luồng thanh toán.</figcaption>
+    <figcaption class="figcap">Hình 8. Ba tầng theo tần suất sử dụng. Bốn dịch vụ trọng tâm đứng trước; ô viền đứt là gợi ý để khảo sát, chưa nằm trong kế hoạch H1.</figcaption>
   </figure>
 
   <h3 id="tinh-nang" data-toc="Danh mục tính năng H1"><span class="num">3.7</span>Danh mục tính năng H1</h3>
@@ -461,7 +463,7 @@
       <li class="phone"><span class="phone-frame"><img src="img/screens/home.webp" alt="Trang chủ app demo: hạng Vàng 1.250 điểm, điện hôm nay 4,29 kWh, điện mặt trời, lịch cắt điện, hoá đơn tháng 11 có nút trả ngay" width="360" height="783" loading="lazy"></span><b>Trang chủ</b><span>Hạng thành viên, điện hôm nay, lịch cắt điện, hoá đơn có điểm thưởng</span></li>
       <li class="phone"><span class="phone-frame"><img src="img/screens/usage.webp" alt="Màn Điện nhà tôi: dự kiến 1,7 triệu đồng tháng 12, 94% ngân sách, biểu đồ 30 ngày có ngưỡng" width="360" height="783" loading="lazy"></span><b>Điện nhà tôi</b><span>Dự báo tiền tháng theo ngân sách, so cùng kỳ, ngưỡng cảnh báo</span></li>
       <li class="phone"><span class="phone-frame"><img src="img/screens/bills.webp" alt="Màn hoá đơn tiền điện: hoá đơn tháng 11 1,03 triệu đồng chưa trả, nút thanh toán, tự trả mỗi tháng" width="360" height="783" loading="lazy"></span><b>Hoá đơn</b><span>Trả ngay, tự trả mỗi tháng, 12 tháng gần nhất</span></li>
-      <li class="phone"><span class="phone-frame"><img src="img/screens/services.webp" alt="Màn dịch vụ: quán có ổ sạc, săn deal điện máy, vé máy bay, khách sạn, thợ điện giá cố định từ 150.000 đồng" width="360" height="783" loading="lazy"></span><b>Dịch vụ</b><span>Thợ giá cố định, săn ưu đãi điện máy; vé máy bay, khách sạn để H2</span></li>
+      <li class="phone"><span class="phone-frame"><img src="img/screens/services.webp" alt="Màn dịch vụ: quán có ổ sạc, săn deal điện máy, vé máy bay, khách sạn, thợ điện giá cố định từ 150.000 đồng" width="360" height="783" loading="lazy"></span><b>Dịch vụ</b><span>Thợ giá cố định, săn ưu đãi điện máy; vé máy bay, khách sạn chỉ để khảo sát</span></li>
     </ul>
     <figcaption class="figcap">Hình 9. Bốn màn hình trong bản demo ePoint Super App trên TestFlight, chụp với dữ liệu mẫu.</figcaption>
   </figure>
@@ -708,7 +710,6 @@
     <figcaption class="figcap">Hình 12. Ba cơ chế đầu đã có màn hình trong bản demo. Cơ chế thứ tư cần xây dựng mới trên website.</figcaption>
   </figure>
   <div class="prose">
-    <p><b>Cơ chế thứ năm, thử nghiệm ở H2.</b> Chủ khách sạn nhỏ dùng ePoint theo dõi điện theo ngày và đăng phòng giờ chót; ePoint thông báo cho người dùng có nhu cầu phù hợp; phòng được bán; thêm chủ khách sạn khác tham gia. Điều kiện thử nghiệm: số hộ gia đình hoạt động hàng tuần đạt mục tiêu H1; vận hành thủ công với <span class="fill" data-fill="Số khách sạn làm tay ở H2">[cần điền]</span> khách sạn tại một thành phố trước khi đầu tư xây dựng.</p>
   </div>
 
   <h3 id="mat-do" data-toc="Ra mắt theo khu vực"><span class="num">5.2</span>Ra mắt tập trung theo khu vực</h3>
@@ -802,8 +803,6 @@
       <span class="rt-name" style="grid-row:6"><img src="img/toolbox.webp" alt="" width="28" height="28" loading="lazy">Điện 24/7, gói tháng</span>
       <span class="rt-bar rt-bar--try" style="grid-row:6;grid-column:6 / span 2" data-tip="Điện 24/7, gói tháng: Thử nghiệm">Thử</span>
       <span class="rt-bar rt-bar--try" style="grid-row:6;grid-column:8 / span 1" data-tip="Điện 24/7, gói tháng: Nếu đạt">Nếu đạt</span>
-      <span class="rt-name" style="grid-row:7"><img src="img/hotel.webp" alt="" width="28" height="28" loading="lazy">Khách sạn, vé máy bay</span>
-      <span class="rt-bar rt-bar--try" style="grid-row:7;grid-column:8 / span 1" data-tip="Khách sạn, vé máy bay: Thử nghiệm">Thử</span>
     </div>
     <div class="rt-legend" aria-hidden="true"><span><i class="rt-bar--on"></i>Có doanh thu</span><span><i class="rt-bar--ramp"></i>Thí điểm</span><span><i class="rt-bar--try"></i>Thử nghiệm, có điều kiện</span></div>
     <figcaption class="figcap">Hình 15. Thời điểm bắt đầu có doanh thu của từng nguồn, theo roadmap ở phần VII.</figcaption>
@@ -832,10 +831,6 @@
     <article class="rev">
       <div class="rev-head"><img class="rev-icon is-flat" src="img/art/bill-month.webp" alt="" width="420" height="420" loading="lazy"><h4>Thanh toán tiền điện</h4><span class="chip chip--keep">Đang thu</span></div>
       <p>Phí hoặc hoa hồng thanh toán hiện có: <span class="fill" data-fill="Thanh toán: phí hoặc hoa hồng hiện có">[cần điền]</span>.</p>
-    </article>
-    <article class="rev">
-      <div class="rev-head"><img class="rev-icon" src="img/hotel.webp" alt="" width="148" height="250" loading="lazy"><h4>Khách sạn, vé máy bay</h4><span class="chip chip--later">Thử nghiệm H2</span></div>
-      <p>Hoa hồng mỗi lượt đặt: <span class="fill" data-fill="Khách sạn, vé máy bay: hoa hồng mỗi lượt đặt">[cần điền]</span>.</p>
     </article>
     <article class="rev rev--cost">
       <div class="rev-head"><img class="rev-icon" src="img/medal.webp" alt="" width="139" height="204" loading="lazy"><h4>Điểm, hạng, giới thiệu</h4><span class="chip chip--stop">Chi phí</span></div>
@@ -929,8 +924,7 @@
   <h3 id="sau-h1" data-toc="Sau H1, có điều kiện"><span class="num">7.5</span>Sau H1, có điều kiện</h3>
   <ul class="icon-cards icon-cards--compact full">
     <li class="icon-card"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-wrench"></use></svg></span><b>Gói tháng Điện 24/7</b>Bán rộng rãi nếu thí điểm tháng 5 đạt.</li>
-    <li class="icon-card"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-bed"></use></svg></span><b>Khách sạn giờ chót</b>Vận hành thủ công với nhóm nhỏ, nếu chỉ số trọng tâm đạt mục tiêu.</li>
-    <li class="icon-card"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-airplane-tilt"></use></svg></span><b>Vé máy bay</b>Chỉ liên kết đối tác.</li>
+    <li class="icon-card"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-airplane-tilt"></use></svg></span><b>Vé máy bay, khách sạn</b>Chỉ làm khi khảo sát cho thấy khách săn deal điện máy muốn săn deal tự động ở mảng này.</li>
     <li class="icon-card"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-storefront"></use></svg></span><b>Đối tác bán lẻ tại điểm</b>Tích và đổi điểm tại cửa hàng (merchant offline).</li>
     <li class="icon-card"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-lightning"></use></svg></span><b>Phiên giảm điện buổi tối</b>Khi EVN chi trả cho phần điện giảm giờ cao điểm.</li>
     <li class="icon-card"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-charging-station"></use></svg></span><b>Sạc xe tại nhà, điện dự phòng</b>Lắp đặt qua đối tác.</li>
@@ -1104,7 +1098,7 @@
       <tr><td>Khách hàng tin tưởng để thợ do ePoint cử đến nhà</td><td>Thí điểm đơn lẻ tại một quận</td><td>Tỷ lệ đặt, điểm hài lòng, tỷ lệ đặt lần hai ≥ <span class="fill">[cần điền]</span></td><td>Tháng 3 đến 5</td></tr>
       <tr><td>Hoa hồng giới thiệu thu hút hộ mới với chi phí thấp hơn quảng cáo</td><td>Chương trình giới thiệu V1, so sánh với kênh trả phí</td><td>Chi phí mỗi hộ kích hoạt thấp hơn <span class="fill">[cần điền]</span>%</td><td>Tháng 3 và 4</td></tr>
       <tr><td>Khách hàng sẵn sàng trả gói tháng cho dịch vụ chăm sóc điện</td><td>Trang đăng ký trước, chưa xây dựng đầy đủ dịch vụ</td><td>Tỷ lệ đăng ký ≥ <span class="fill">[cần điền]</span>% khách hàng đã đặt thợ</td><td>Tháng 5</td></tr>
-      <tr><td>Chủ khách sạn sẵn sàng đăng phòng giờ chót qua ePoint</td><td>Vận hành thủ công với <span class="fill">[cần điền]</span> khách sạn</td><td>Số phòng được đăng và bán mỗi tuần</td><td>H2</td></tr>
+      <tr><td>Khách săn deal điện máy muốn săn deal tự động cả vé máy bay, khách sạn</td><td>Khảo sát trong app nhóm khách đã mở ô theo dõi giá</td><td>Tỷ lệ khách chọn "muốn theo dõi" ≥ <span class="fill">[cần điền]</span>%</td><td>Tháng 5</td></tr>
     </tbody>
   </table></div>
 

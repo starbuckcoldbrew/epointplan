@@ -57,7 +57,6 @@ export const ASSUMPTIONS = {
   // V. Tăng trưởng
   '% hoa hồng mời bạn trên mỗi đơn dịch vụ': ['5', 'Nằm trong phần doanh thu ePoint giữ lại (khoảng 15% với Điện 24/7) nên ePoint vẫn có lãi.'],
   'Số tháng người mời được hưởng hoa hồng': ['6', 'Đủ dài để người mời nhận được tiền thực tế, đủ ngắn để giới hạn chi phí.'],
-  'Số khách sạn làm tay ở H2': ['10', 'Đủ để kiểm chứng phòng có bán được hay không trước khi đầu tư xây công cụ.'],
   'Số phường làm điểm đầu ở Hà Nội và TP.HCM': ['6', 'Ba phường mỗi thành phố, chọn nơi có nhiều nhà riêng và nhiều hộ đã liên kết.'],
   'Ngưỡng nhà hoạt động hằng tuần để mở phường mới': ['500', 'Đủ đông để bảng xếp hạng phường có ý nghĩa và thợ có việc đều.'],
 
@@ -77,7 +76,6 @@ export const ASSUMPTIONS = {
   'Săn deal: giá trị đơn': ['8 triệu đồng', 'Điều hoà, tủ lạnh, máy giặt là các sản phẩm người dùng thường theo dõi giá.'],
   'Săn deal: tỷ lệ báo deal thành đơn': ['1,5%', 'Mức thường gặp của thông báo giảm giá cho sản phẩm người dùng đã tự chọn theo dõi.'],
   'Thanh toán: phí hoặc hoa hồng hiện có': ['khoảng 1.500 đồng mỗi hoá đơn', 'Mức thu hộ tiền điện thường gặp giữa đơn vị thu hộ và bên điện.'],
-  'Khách sạn, vé máy bay: hoa hồng mỗi lượt đặt': ['khoảng 8% giá phòng, 30.000 đồng mỗi vé', 'Mức thường gặp của đại lý đặt phòng và vé trong nước.'],
   'Giá trị một điểm': ['10 đồng', 'Đủ nhỏ để chi phí thưởng mỗi hoá đơn vẫn thấp hơn phí thu được.'],
   'Ngân sách điểm tối đa': ['1,8 tỷ đồng cho H1', 'Khoảng 300 triệu mỗi tháng, gồm điểm hoá đơn, điểm tiết kiệm và hoa hồng mời bạn.'],
 
@@ -103,7 +101,7 @@ export const ASSUMPTIONS = {
   'Khách tin để thợ do ePoint gửi vào nhà: Tín hiệu đạt': ['25% đặt lần hai', 'Một phần tư khách hàng đặt lại trong ba tháng là dấu hiệu họ tin dịch vụ.'],
   'Hoa hồng giới thiệu kéo nhà mới rẻ hơn quảng cáo: Tín hiệu đạt': ['30', 'Bằng mục tiêu chi phí mỗi hộ kích hoạt.'],
   'Khách trả gói tháng cho chăm sóc điện: Tín hiệu đạt': ['10', 'Một trên mười khách hàng đã đặt thợ đồng ý đăng ký gói trước.'],
-  'Chủ khách sạn chịu đăng phòng giờ chót qua ePoint: Thử thế nào': ['10', 'Bằng số khách sạn làm thủ công ở H2.'],
+  'Khách săn deal điện máy muốn săn deal tự động cả vé máy bay, khách sạn: Tín hiệu đạt': ['30', 'Đủ một phần ba nhóm đã săn deal điện máy thì mới đáng mở rộng sang mảng khác.'],
   // Ba nguồn thu mới (6.1)
   'CSKH AI: phí triển khai': ['150 triệu đồng mỗi khách hàng', 'Mức thường gặp khi dựng trợ lý chăm sóc khách hàng riêng cho một doanh nghiệp vừa: kết nối dữ liệu, soạn kịch bản, kiểm thử.'],
   'CSKH AI: thuê bao tháng': ['20 triệu đồng', 'Gồm vận hành, cập nhật kịch bản và một mức lượt hỏi cố định mỗi tháng.'],
