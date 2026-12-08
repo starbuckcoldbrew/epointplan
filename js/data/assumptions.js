@@ -21,7 +21,7 @@ export const ASSUMPTIONS = {
   'Số ngày mở app trung bình mỗi tháng: Số nền': ['2,1 ngày', 'Mỗi tháng người dùng mở app một lần xem hoá đơn, một lần thanh toán, thỉnh thoảng thêm một lần xem điện.'],
   'Tỷ lệ trả hoá đơn trong app trên hộ đã liên kết: Số nền': ['khoảng 6%', '27.000 hoá đơn mỗi tháng trên 450.000 hộ liên kết.'],
   'Thời gian tải Trang chủ, tỷ lệ thanh toán thành công: Số nền': ['5 giây; 88%', 'Thời gian tải đo theo trải nghiệm thực tế ghi trong bản trước; tỷ lệ thành công thấp do luồng thẻ nội địa thường xuyên lỗi.'],
-  'Điểm Google Play và ba phàn nàn nhiều nhất 12 tháng: Số nền': ['3,6 sao; lỗi thẻ nội địa, tải chậm, phải đăng nhập lại', 'Ba phàn nàn được suy ra từ bốn vấn đề ở mục 1.2 và các đánh giá trên App Store.'],
+  'Điểm Google Play và ba phàn nàn nhiều nhất 12 tháng: Số nền': ['3,6 sao; lỗi thẻ nội địa, tải chậm, phải đăng nhập lại', 'Ba phàn nàn lấy từ đánh giá trên Google Play và App Store.'],
 
   // III. Định hướng
   'Khách chính: Số hộ': ['khoảng 330.000', 'Số hộ đã liên kết ở vùng EVNHANOI, EVNHCMC, EVNSPC, chiếm khoảng 73% tổng số.'],
@@ -46,7 +46,7 @@ export const ASSUMPTIONS = {
   'Kích hoạt 7 ngày: Mục tiêu tháng 6': ['50%', 'Nhờ Trang chủ mới và ba bước kích hoạt rõ ràng.'],
   'Giữ chân tuần 4: Số nền tháng 1': ['20%', 'Gần mức D30 hiện nay vì người dùng chỉ quay lại theo kỳ hoá đơn.'],
   'Giữ chân tuần 4: Mục tiêu tháng 6': ['35%', 'Điểm thưởng hàng tuần và xếp hạng phường tạo lý do để người dùng quay lại.'],
-  'Giữ chân D30: Số nền tháng 1': ['9%', 'Bằng số nền giữ chân ở phần I.'],
+  'Giữ chân D30: Số nền tháng 1': ['9%', 'Bằng số nền giữ chân hiện có; đo lại theo bảng ở mục 1.2.'],
   'Giữ chân D30: Mục tiêu tháng 6': ['18%', 'Gấp đôi số nền; mức tăng thường thấy khi có thêm cơ chế thưởng hàng tuần.'],
   'Hoá đơn online mỗi tháng: Số nền tháng 1': ['27.000', 'Theo nhịp cuối năm 2026.'],
   'Hoá đơn online mỗi tháng: Mục tiêu tháng 6': ['45.000', 'Nhờ thanh toán nhanh, có thưởng sau khi thanh toán và nhắc kỳ; tương đương 10% số hộ đã liên kết.'],
