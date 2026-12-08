@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/art.css">
 <link rel="stylesheet" href="css/graphics.css">
 <link rel="stylesheet" href="css/governance.css">
+<link rel="stylesheet" href="css/assistant.css">
 <script type="module" src="js/doc.js"></script>
 </head>
 <body>
@@ -602,6 +603,57 @@
     <figcaption class="figcap">Hình 11. Bốn màn trong app demo ePoint Super App trên TestFlight, chụp với dữ liệu mẫu.</figcaption>
   </figure>
   <div class="full" data-render="features"></div>
+
+  <h3 id="tro-ly" data-toc="Trợ lý ePoint"><span class="num">3.8</span>Trợ lý ePoint: trung tâm CSKH và bán hàng</h3>
+  <div class="prose">
+    <p>Trợ lý ePoint là chỗ khách hỏi đầu tiên, gõ hoặc nói. Nó trả lời bằng số điện của chính nhà khách, rồi đưa thẳng tới dịch vụ ePoint bán, với giá cố định hiện trước. Một khung chat làm việc của tổng đài, trang dịch vụ và người tư vấn bán hàng.</p>
+  </div>
+  <div class="hub full" aria-label="Trợ lý ePoint nối việc chăm sóc khách với việc bán dịch vụ">
+    <section class="hub-side hub-side--care" aria-label="Chăm sóc khách hàng">
+      <span class="hub-k"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-chats-circle"></use></svg>CSKH</span>
+      <ul>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-receipt"></use></svg><span><b>Tiền điện, hoá đơn</b>Tháng này bao nhiêu, vì sao tăng, trả ở đâu</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-lightning"></use></svg><span><b>Mất điện</b>Lịch cắt của khu, báo mất điện, bao giờ có lại</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-wrench"></use></svg><span><b>Sự cố điện</b>Aptomat nhảy, ổ cắm khét: làm gì ngay</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-gift"></use></svg><span><b>Điểm, đơn hàng</b>Còn bao nhiêu điểm, đơn tới đâu rồi</span></li>
+      </ul>
+    </section>
+    <div class="hub-core">
+      <span class="hub-orb" aria-hidden="true"></span>
+      <b>Trợ lý ePoint</b>
+      <span>Trả lời bằng số của nhà khách</span>
+      <ol class="hub-steps" aria-label="Một câu hỏi đi tới đơn hàng">
+        <li>Khách hỏi</li><li>Trả lời có số, thẻ giá</li><li>Nút đặt ngay</li><li>Đơn tới thợ, đối tác</li><li>Cộng điểm</li>
+      </ol>
+    </div>
+    <section class="hub-side hub-side--sell" aria-label="Bán dịch vụ">
+      <span class="hub-k"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-storefront"></use></svg>Bán hàng</span>
+      <ul>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-wrench"></use></svg><span><b>Thợ điện giá cố định</b>Từ 150.000 đ, bảo hành 90 ngày</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-thermometer-hot"></use></svg><span><b>Vệ sinh, sửa điều hoà</b>Giá theo loại máy, đặt trong chat</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-solar-panel"></use></svg><span><b>Điện mặt trời áp mái</b>Phương án cho mái nhà, thời gian hoàn vốn</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-tag"></use></svg><span><b>Săn deal điện máy, trạm sạc</b>Gợi ý khi khách hỏi về thiết bị</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <figure class="phones phones--ai full" aria-label="Bốn câu hỏi trong Trợ lý ePoint">
+    <ul class="phone-row">
+      <li class="phone"><span class="phone-frame"><img src="img/assistant/tien-dien.webp" alt="Trợ lý trả lời tiền điện tháng 12 dự kiến 1.689.751 đồng, cao hơn cùng kỳ 42%, nút Xem hoá đơn" width="600" height="1299" loading="lazy"></span><span class="ai-chip ai-chip--care">CSKH</span><b>"Tháng này tiền điện bao nhiêu?"</b><span>Dự báo tiền tháng, so cùng kỳ, nút xem hoá đơn</span></li>
+      <li class="phone"><span class="phone-frame"><img src="img/assistant/mat-dien.webp" alt="Trợ lý trả lời lịch cắt điện ngày 10 và 17 tháng 12 của khu Trung Hoà, nút Xem lịch cắt điện và Đặt thợ điện" width="600" height="1299" loading="lazy"></span><span class="ai-chip ai-chip--care">CSKH</span><b>"Nhà mất điện thì báo ở đâu?"</b><span>Lịch cắt của khu; mất ngoài lịch thì đặt thợ</span></li>
+      <li class="phone"><span class="phone-frame"><img src="img/assistant/dieu-hoa.webp" alt="Trợ lý trả lời giá vệ sinh điều hoà treo tường 180 nghìn, âm trần 600 nghìn, kiểm tra không lạnh 150 nghìn, nút Đặt thợ điều hoà" width="600" height="1299" loading="lazy"></span><span class="ai-chip ai-chip--sell">Bán hàng</span><b>"Điều hoà chảy nước, vệ sinh giá bao nhiêu?"</b><span>Bảng giá cố định, đặt thợ ngay trong chat</span></li>
+      <li class="phone"><span class="phone-frame"><img src="img/assistant/solar.webp" alt="Trợ lý trả lời lợi ích điện mặt trời cho nhà dùng 400 đến 700 kWh mỗi tháng, hệ 5 kWp phát khoảng 13,5 kWh mỗi ngày, nút xem phương án cho mái nhà" width="600" height="1299" loading="lazy"></span><span class="ai-chip ai-chip--sell">Bán hàng</span><b>"Lắp điện mặt trời có lợi không?"</b><span>Tính theo mức dùng của nhà, dẫn tới phương án mái</span></li>
+    </ul>
+    <figcaption class="figcap">Hình 12. Trợ lý ePoint trong bản chạy thử ePoint New, chụp với dữ liệu mẫu. Hai câu đầu là chăm sóc khách, hai câu sau ra đơn dịch vụ.</figcaption>
+  </figure>
+
+  <ul class="icon-cards icon-cards--4 full" aria-label="Luật vận hành Trợ lý ePoint">
+    <li class="icon-card"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-seal-check"></use></svg></span><b>Trả lời bằng số của nhà</b>Mỗi câu trả lời dùng số điện, hoá đơn, lịch cắt của chính khách; không trả lời chung chung.</li>
+    <li class="icon-card icon-card--lime"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-storefront"></use></svg></span><b>Bán khi khớp câu hỏi</b>Chỉ gợi ý dịch vụ khi khách đang hỏi đúng việc đó. Giá cố định hiện trước khi đặt.</li>
+    <li class="icon-card icon-card--warn"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-users"></use></svg></span><b>Chuyển người thật</b>Khiếu nại tiền, sự cố nguy hiểm, hoặc trợ lý không chắc: chuyển nhân viên CSKH kèm cả đoạn hỏi.</li>
+    <li class="icon-card"><span class="badge-ic"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-chart-line-up"></use></svg></span><b>Đo hai số</b><span>Câu hỏi tự xong, không cần người: <span class="fill" data-fill="Trợ lý: tỷ lệ tự xong">[cần điền]</span>. Hội thoại ra đơn: <span class="fill" data-fill="Trợ lý: tỷ lệ ra đơn">[cần điền]</span>.</span></li>
+  </ul>
+  <p class="callout-note full"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-link-break"></use></svg><span>Trợ lý chạy ổn trong app ePoint trước, rồi mới đóng gói thành <b>CSKH AI bán cho doanh nghiệp</b> ở mục 6.1. Số tự xong và số ra đơn của chính ePoint là bằng chứng để bán.</span></p>
 </section>
 
 <!-- IV. CHỈ SỐ -->
@@ -692,7 +744,7 @@
       </div>
     </div>
     <p class="guard"><b>Chỉ số canh chừng</b>, không được xấu đi khi đẩy các số trên: điểm hài lòng sau đơn, tỷ lệ phải bảo hành, tỷ lệ gian lận giới thiệu, chi phí thưởng trên mỗi nhà hoạt động, tỷ lệ tắt thông báo, độ trễ dữ liệu điện ngày.</p>
-    <figcaption class="figcap">Hình 12. Đầu vào đẩy North Star; North Star kéo kết quả kinh doanh.</figcaption>
+    <figcaption class="figcap">Hình 13. Đầu vào đẩy North Star; North Star kéo kết quả kinh doanh.</figcaption>
   </figure>
 
   <h3 id="so-nen-muc-tieu" data-toc="Số nền và mục tiêu"><span class="num">4.3</span>Số nền và mục tiêu</h3>
@@ -790,7 +842,7 @@
       <li class="phone"><span class="phone-frame"><img src="img/screens/repair.webp" alt="Màn thợ điện giá cố định: từ 150.000 đồng, bảo hành 90 ngày, bảng giá từng việc" width="360" height="783" loading="lazy"></span><span class="tag">Vòng 3</span><b>Thợ điện giá cố định</b><span>Bảng giá từng việc, bảo hành 90 ngày</span></li>
       <li class="phone"><span class="phone-frame phone-frame--web"><img class="is-flat" src="img/art/web-tool.webp" alt="Hình vẽ minh hoạ máy tính xách tay mở công cụ tính tiền điện" width="420" height="420" loading="lazy"></span><span class="tag tag--sketch">Vòng 4, chưa có</span><b>Công cụ trên web</b><span>Tính tiền điện, lịch cắt điện. Hình vẽ minh hoạ</span></li>
     </ul>
-    <figcaption class="figcap">Hình 13. Ba vòng đầu đã có màn trong app demo. Vòng 4 cần làm mới trên website.</figcaption>
+    <figcaption class="figcap">Hình 14. Ba vòng đầu đã có màn trong app demo. Vòng 4 cần làm mới trên website.</figcaption>
   </figure>
   <div class="prose">
     <p><b>Vòng thứ năm, thử ở H2.</b> Chủ khách sạn nhỏ dùng ePoint theo dõi điện theo ngày, đăng phòng giờ chót; ePoint báo cho khách có nhu cầu khớp; phòng bán được; chủ khách sạn khác tham gia. Điều kiện để thử: nhà hoạt động hằng tuần đạt mục tiêu H1; làm tay với <span class="fill" data-fill="Số khách sạn làm tay ở H2">[cần điền]</span> khách sạn ở một thành phố trước khi xây.</p>
@@ -802,7 +854,7 @@
       <img src="img/art/ward-map.webp" alt="Hình vẽ minh hoạ một quận nhỏ, ba khu phố được tô xanh và cắm ghim" width="1200" height="686" loading="lazy">
       <div class="ward-key" aria-hidden="true"><span class="on">Phường điểm đầu</span><span>Mở sau, khi phường trước đạt ngưỡng</span></div>
     </div>
-    <figcaption class="figcap">Hình 14. Minh hoạ cách ra mắt: dồn mời bạn, nội dung và thợ vào vài phường, đo từng phường mỗi tuần.</figcaption>
+    <figcaption class="figcap">Hình 15. Minh hoạ cách ra mắt: dồn mời bạn, nội dung và thợ vào vài phường, đo từng phường mỗi tuần.</figcaption>
   </figure>
   <ol class="steps full">
     <li>Chọn <span class="fill" data-fill="Số phường làm điểm đầu ở Hà Nội và TP.HCM">[cần điền]</span> phường ở Hà Nội và TP.HCM làm điểm đầu</li>
@@ -849,7 +901,7 @@
       <figure class="season-pic season-pic--hot"><img src="img/season/hot.webp" alt="Thợ vệ sinh điều hoà trong phòng khách" width="640" height="366" loading="lazy"><figcaption><b>Nắng nóng:</b> vệ sinh điều hoà tháng 4 và 5, thử thách tiết kiệm</figcaption></figure>
       <figure class="season-pic season-pic--storm"><img src="img/season/storm.webp" alt="Trạm sạc dự phòng sáng đèn trong căn phòng tối" width="640" height="366" loading="lazy"><figcaption><b>Bão:</b> điện dự phòng, lịch cắt điện khu mình</figcaption></figure>
     </div>
-    <figcaption class="figcap">Hình 15. Mùa nóng tháng 4 rơi vào giữa H1, nên E solar và vệ sinh điều hoà phải sẵn trước đó.</figcaption>
+    <figcaption class="figcap">Hình 16. Mùa nóng tháng 4 rơi vào giữa H1, nên E solar và vệ sinh điều hoà phải sẵn trước đó.</figcaption>
   </figure>
 </section>
 
@@ -891,7 +943,7 @@
       <span class="rt-bar rt-bar--try" style="grid-row:7;grid-column:8 / span 1" data-tip="Khách sạn, vé máy bay: Thử">Thử</span>
     </div>
     <div class="rt-legend" aria-hidden="true"><span><i class="rt-bar--on"></i>Thu</span><span><i class="rt-bar--ramp"></i>Pilot</span><span><i class="rt-bar--try"></i>Thử, có điều kiện</span></div>
-    <figcaption class="figcap">Hình 16. Tháng bắt đầu thu của từng nguồn, theo roadmap ở phần VII.</figcaption>
+    <figcaption class="figcap">Hình 17. Tháng bắt đầu thu của từng nguồn, theo roadmap ở phần VII.</figcaption>
   </figure>
   <div class="revenue full">
     <article class="rev">
@@ -927,13 +979,13 @@
       <p>Điểm là khoản nợ phải trả. Giá trị một điểm <span class="fill" data-fill="Giá trị một điểm">[cần điền]</span>; bên tài trợ; hạn dùng; ngân sách tối đa <span class="fill" data-fill="Ngân sách điểm tối đa">[cần điền]</span>.</p>
     </article>
     <article class="rev rev--cost">
-      <div class="rev-head"><img class="rev-icon" src="img/robot.webp" alt="" width="200" height="200" loading="lazy"><h4>AI tư vấn trong app</h4><span class="chip">Không tính doanh thu riêng</span></div>
-      <p>Đo bằng tỷ lệ chuyển sang dịch vụ. Bản bán cho doanh nghiệp là CSKH AI bên dưới.</p>
+      <div class="rev-head"><img class="rev-icon" src="img/robot.webp" alt="" width="200" height="200" loading="lazy"><h4>Trợ lý ePoint trong app</h4><span class="chip">Không tính doanh thu riêng</span></div>
+      <p>Trung tâm CSKH và bán hàng ở mục 3.8. Đo bằng tỷ lệ hội thoại ra đơn dịch vụ. Bản bán cho doanh nghiệp là CSKH AI bên dưới.</p>
     </article>
   </div>
   <h3 id="nguon-moi" data-toc="Ba nguồn thu mới"><span class="num">6.1</span>Ba nguồn thu mới, có điều kiện</h3>
   <div class="prose">
-    <p>Ba nguồn này chưa nằm trong lịch thu ở Hình 16. Mỗi nguồn làm thử trước, chỉ ghi vào kế hoạch doanh thu khi có hợp đồng và biết ai trả tiền.</p>
+    <p>Ba nguồn này chưa nằm trong lịch thu ở Hình 17. Mỗi nguồn làm thử trước, chỉ ghi vào kế hoạch doanh thu khi có hợp đồng và biết ai trả tiền.</p>
   </div>
   <div class="revenue revenue--new full">
     <article class="rev rev--new">
@@ -1062,7 +1114,7 @@
       <li><a href="https://epointdashboard.vercel.app/#hanh-vi" target="_blank" rel="noopener"><img src="img/dashboard/hanh-vi.webp" alt="Phần Hành vi: giờ dùng app, hành trình người dùng mới, mini app dùng nhiều" width="1200" height="661" loading="lazy" decoding="async"><span><b>Hành vi</b>Giờ dùng, phễu người mới, mini app</span></a></li>
       <li><a href="https://epointdashboard.vercel.app/epoint-chi-tiet/" target="_blank" rel="noopener"><img src="img/dashboard/chi-tiet.webp" alt="Dashboard chi tiết: nhịp ngày theo kênh Zalo OA, App, Fanpage, các ngày đã nhập số" width="1200" height="684" loading="lazy" decoding="async"><span><b>Chi tiết</b>Nhịp ngày từng kênh, PM theo dõi</span></a></li>
     </ul>
-    <figcaption class="figcap">Hình 17. Dashboard quản trị ePoint đang dựng. Số trên ảnh là số mẫu, chờ nối số thật. Bấm vào ảnh để mở trang.</figcaption>
+    <figcaption class="figcap">Hình 18. Dashboard quản trị ePoint đang dựng. Số trên ảnh là số mẫu, chờ nối số thật. Bấm vào ảnh để mở trang.</figcaption>
   </figure>
   <div class="prose">
     <p>Trên cùng nguồn số đó, PM và COO nhìn hai lớp khác nhau:</p>
@@ -1092,7 +1144,7 @@
         <li><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-scales"></use></svg>Nguồn lực, người quá tải, phụ thuộc lớn</li>
       </ul>
     </div>
-    <figcaption class="figcap">Hình 18. Hai lớp xem của PM và COO. Bố cục minh hoạ, chưa có số thật nên chưa điền.</figcaption>
+    <figcaption class="figcap">Hình 19. Hai lớp xem của PM và COO. Bố cục minh hoạ, chưa có số thật nên chưa điền.</figcaption>
   </figure>
 
   <h3 id="canh-bao" data-toc="Cảnh báo bốn mức"><span class="num">8.3</span>Cảnh báo bốn mức và chuyển cấp</h3>

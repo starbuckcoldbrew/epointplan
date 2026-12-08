@@ -112,6 +112,8 @@ export const ASSUMPTIONS = {
   'Mini app EVN CSKH: khách mở mini app mỗi tháng': ['30.000', 'Khoảng 3% của hơn 1 triệu người dùng EVN CSKH, nếu mini app nằm ở mục dịch vụ.'],
   'Loyalty: phí tài trợ mỗi chiến dịch': ['50 triệu đồng', 'Bằng ngân sách giải bốc thăm một tháng; nhà tài trợ đổi lại được hiện trên màn trả tiền.'],
   'Loyalty: phí merchant trên giá trị đổi điểm': ['3%', 'Mức phí hay gặp của chương trình điểm liên kết nhiều cửa hàng.'],
+  'Trợ lý: tỷ lệ tự xong': ['70% câu hỏi', 'Phần lớn câu hỏi là tiền điện, lịch cắt, điểm: trợ lý đã có số để trả lời. Phần còn lại là khiếu nại và sự cố cần người.'],
+  'Trợ lý: tỷ lệ ra đơn': ['5% hội thoại', 'Chỉ tính hội thoại có nút đặt dịch vụ được bấm và ra đơn; mốc đầu để đo, chỉnh sau tháng đầu chạy thật.'],
 };
 
 export const ASSUMPTION_NOTE = 'Giả định, chưa phải số thật';
