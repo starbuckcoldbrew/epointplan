@@ -1,150 +1,150 @@
-// Roadmap H1/2027 bản sửa (mục 7.2) và bảng thay đổi so với bản trước (mục 7.4).
+// Master Roadmap tháng 12/2026 đến 6/2027 (mục 7.2), chép từ docs/source/17-master-roadmap-t12-2026-t06-2027.md.
+// Ba loại ô theo bảng gốc; loại của từng ô đoán theo chữ vì bản chia sẻ mất màu.
 
-export const MONTHS = ['T12/2026', 'T01', 'T02', 'T03', 'T04', 'T05', 'T06'];
+export const MONTHS = ['T12/26', 'T01/27', 'T02/27', 'T03/27', 'T04/27', 'T05/27', 'T06/27'];
 export const HOT_FROM = 4; // T04 đến T06 là mùa nóng (chỉ số trong MONTHS)
 
 export const KINDS = {
-  decide: { glyph: '◆', label: 'Quyết định' },
-  prep: { glyph: '○', label: 'Chuẩn bị' },
-  pilot: { glyph: '◐', label: 'Thử nghiệm với khách hàng thật' },
-  ship: { glyph: '●', label: 'Phát hành' },
-  review: { glyph: '▲', label: 'Đánh giá' },
+  demo: { glyph: '●', label: 'Demo UI/UX và tính năng' },
+  research: { glyph: '◆', label: 'Nghiên cứu, mô hình và định hướng' },
+  deploy: { glyph: '○', label: 'Optional, phối hợp triển khai' },
 };
 
-// Mỗi dòng: tên mảng và 7 ô theo MONTHS; ô rỗng là null, ô có việc là [loại, nội dung].
-export const TRACKS = [
+// Mỗi hạng mục: cells là đối tượng { chỉ số tháng: [loại, câu việc, ghi chú?] }.
+export const GROUPS = [
   {
-    name: 'Chiến lược và chỉ số',
-    cells: [
-      ['decide', 'Duyệt chiến lược, chỉ số trọng tâm (WAH), phạm vi'],
-      ['prep', 'Từ điển chỉ số; chốt số nền'],
-      ['decide', 'Chốt mục tiêu H1'],
-      ['review', 'Đánh giá quý I; quyết định tiếp tục hay dừng'],
-      null,
-      ['prep', 'Rà soát nguồn lực'],
-      ['review', 'Đánh giá H1, lập kế hoạch H2'],
+    code: '00',
+    name: 'Strategy, định hướng chung',
+    items: [
+      { name: 'Chiến lược và Roadmap', cells: {
+        0: ['research', 'Thống nhất mục tiêu, North Star Metric và timeline H1'],
+        6: ['research', 'Định hướng H2'],
+      } },
     ],
   },
   {
-    name: 'Đo lường và bảng quản trị',
-    cells: [
-      ['prep', 'Chốt định nghĩa chỉ số'],
-      ['ship', 'Kế hoạch đo lường, mã định danh chung; nối bảng quản trị mẫu với dữ liệu thật'],
-      ['ship', 'Bảng quản trị, phễu kích hoạt'],
-      ['ship', 'Tỷ lệ giữ chân theo nhóm tuần'],
-      ['ship', 'Bảng theo dõi dịch vụ (E solar, Điện 24/7)'],
-      ['ship', 'Chi phí thu hút và giá trị vòng đời theo kênh'],
-      ['review', 'Báo cáo H1, đối soát số liệu'],
+    code: '01',
+    name: 'Smart Energy, quản lý điện thông minh',
+    items: [
+      { name: 'App V2', cells: {
+        1: ['demo', 'Demo UI/UX, tính năng điện cốt lõi, tối ưu thanh toán điện và tiện ích cơ bản'],
+        2: ['deploy', 'Triển khai App V2'],
+      } },
     ],
   },
   {
-    name: 'Trang chủ và thanh toán',
-    cells: [
-      null,
-      ['pilot', 'Trang chủ mới (bản beta); rà soát luồng thanh toán'],
-      ['ship', 'Thanh toán V1: túi quà, điểm, ô theo dõi giá'],
-      ['ship', 'Nhắc kỳ thanh toán; thưởng điểm khi trả trong ngày'],
-      null,
-      null,
-      ['review', 'Đánh giá hiệu quả thanh toán H1'],
+    code: '02',
+    name: 'Energy Services, dịch vụ năng lượng và gia đình',
+    items: [
+      { name: 'Solar', cells: {
+        0: ['demo', 'Demo Solar'],
+        1: ['research', 'Mô hình kinh doanh, pricing, sales kit và tools'],
+        2: ['deploy', 'Pilot kinh doanh'],
+      } },
+      { name: 'Điện 24/7', cells: {
+        2: ['demo', 'Demo đặt dịch vụ theo lần và thuê bao tháng'],
+        3: ['research', 'Mô hình kinh doanh, pricing, sales kit và tools'],
+        4: ['deploy', 'Pilot dịch vụ'],
+      } },
+      { name: 'Home Care, chăm sóc thiết bị gia đình', cells: {
+        5: ['demo', 'Demo đặt dịch vụ vệ sinh điều hoà, máy giặt và bảo dưỡng thiết bị'],
+      } },
+      { name: 'EV Charging Services, dịch vụ trạm sạc', cells: {
+        6: ['demo', 'Demo tìm trạm sạc gần đây, cho thuê trạm sạc, lắp đặt trạm sạc tại nhà'],
+      } },
     ],
   },
   {
-    name: 'Tiết kiệm có thưởng, xếp hạng phường',
-    cells: [
-      null,
-      ['prep', 'Chốt quy tắc mức nền, nguồn tài trợ thưởng'],
-      ['pilot', 'Thử nghiệm ở phường mẫu, có nhóm đối chứng'],
-      ['decide', 'Đánh giá kết quả 4 tuần; mở rộng nếu đạt'],
-      ['ship', 'Thử thách tiết kiệm mùa nóng'],
-      ['ship', 'Hạng thành viên bản đơn giản'],
-      ['review', 'Đánh giá giữ chân theo hạng'],
+    code: '03',
+    name: 'AI Assistant, trợ lý AI',
+    items: [
+      { name: 'AI CSKH và bán hàng', cells: {
+        1: ['demo', 'Demo AI tư vấn, chăm sóc khách hàng, gợi ý dịch vụ và ưu đãi phù hợp'],
+        2: ['deploy', 'Triển khai AI MVP'],
+      } },
     ],
   },
   {
-    name: 'E solar',
-    cells: [
-      null,
-      ['prep', 'Bộ tài liệu bán hàng, giá, đối tác lắp đặt và cho vay'],
-      ['pilot', 'Bán thử, kiểm chứng nhu cầu'],
-      ['pilot', 'Theo dõi khách hàng tiềm năng, khảo sát, hợp đồng'],
-      ['ship', 'Triển khai thương mại nếu đạt tiêu chí'],
-      ['ship', 'Theo dõi sau lắp đặt'],
-      ['review', 'Báo cáo lãi lỗ'],
+    code: '04',
+    name: 'Loyalty và Shopping, tích điểm và mua sắm',
+    items: [
+      { name: 'Loyalty', cells: {
+        3: ['demo', 'Demo tích, đổi điểm online và offline'],
+        4: ['research', 'Mô hình kinh doanh, cơ chế điểm, pricing và chính sách merchant'],
+        5: ['deploy', 'Triển khai MVP'],
+      } },
+      { name: 'Merchant App và Dashboard', cells: {
+        3: ['demo', 'Demo Merchant App, Portal và Dashboard'],
+        4: ['deploy', 'Triển khai beta'],
+      } },
+      { name: 'Smart Deal Hunter, săn deal tự động', cells: {
+        3: ['demo', 'Demo theo dõi giá, săn deal tự động và thông báo ưu đãi điện máy, khách sạn, vé máy bay',
+          'Điện máy là chính; khách sạn, vé máy bay chỉ để khảo sát, làm khi khách đã có nhu cầu (mục 3.6).'],
+        4: ['research', 'Nghiên cứu mô hình kinh doanh và hợp tác đối tác'],
+        5: ['deploy', 'Triển khai MVP'],
+      } },
+      { name: 'Insurance, bảo hiểm', cells: {
+        6: ['demo', 'Demo tư vấn và mua bảo hiểm điện, cháy nổ, nhà ở'],
+      } },
     ],
   },
   {
-    name: 'Điện 24/7 và hồ sơ điện',
-    cells: [
-      null,
-      null,
-      ['prep', 'Đối tác thợ, bảng giá cố định, cam kết thời gian, bảo hành'],
-      ['pilot', 'Thử dịch vụ theo lượt ở một quận'],
-      ['ship', 'Vệ sinh điều hoà theo mùa'],
-      ['pilot', 'Mở khu thứ hai nếu đạt; thử gói tháng (đăng ký trước)'],
-      ['review', 'Báo cáo lãi lỗ; quyết định gói tháng'],
+    code: '05',
+    name: 'Member Benefits, quyền lợi thành viên',
+    items: [
+      { name: 'Referral', cells: {
+        4: ['demo', 'Demo Referral và chính sách thưởng'],
+        5: ['deploy', 'Triển khai Referral'],
+      } },
+      { name: 'Hạng thành viên', cells: {
+        4: ['demo', 'Demo và chính sách phân hạng, quyền lợi'],
+        5: ['deploy', 'Triển khai Membership'],
+      } },
+      { name: 'Minigame', cells: {
+        6: ['demo', 'Demo minigame và cơ chế tương tác'],
+      } },
     ],
   },
   {
-    name: 'Săn ưu đãi điện máy và điểm',
-    cells: [
-      null,
-      null,
-      null,
-      ['prep', 'Đối tác bán lẻ; sổ điểm'],
-      ['pilot', 'Bản beta: dùng ô theo dõi giá đã mở, báo ưu đãi, mua qua đối tác'],
-      ['ship', 'Dùng điểm khi mua hàng'],
-      ['review', 'Đánh giá giá trị đơn'],
+    code: '06',
+    name: 'Green Living, sống xanh',
+    items: [
+      { name: 'Carbon Footprint', cells: {
+        5: ['demo', 'Demo Carbon Footprint'],
+        6: ['deploy', 'Triển khai MVP'],
+      } },
+      { name: 'Green Challenge', cells: {
+        5: ['demo', 'Demo Green Challenge và cơ chế thưởng'],
+        6: ['deploy', 'Pilot chương trình'],
+      } },
     ],
   },
   {
-    name: 'Tăng trưởng',
-    cells: [
-      null,
-      ['ship', 'Đường dẫn tải mới, mã QR; thông điệp App V2'],
-      ['ship', 'Công cụ web tính tiền điện; tối ưu kho ứng dụng (ASO)'],
-      ['pilot', 'Mời bạn V1'],
-      ['ship', 'Hoa hồng theo dịch vụ; nội dung mùa nóng'],
-      ['ship', 'Thẻ chia sẻ xếp hạng'],
-      ['review', 'Đánh giá kênh, lập kế hoạch H2'],
+    code: '07',
+    name: 'Marketing',
+    items: [
+      { name: 'Website', cells: {
+        3: ['demo', 'Demo Website V2'],
+      } },
     ],
   },
   {
-    name: 'Trợ lý AI tư vấn',
-    cells: [
-      null,
-      null,
-      ['ship', 'AI giải thích tiền điện tăng giảm'],
-      ['pilot', 'AI trong luồng E solar và Điện 24/7; chuyển khách hàng tiềm năng'],
-      null,
-      ['ship', 'Tối ưu theo tỷ lệ chuyển đổi'],
-      null,
+    code: '08',
+    name: 'Data và Analytics, báo cáo và tracking',
+    items: [
+      { name: 'Customer Journey Tracking', cells: {
+        1: ['research', 'Tracking Plan'],
+        2: ['demo', 'Demo hệ thống tracking tổng thể'],
+        3: ['deploy', 'Triển khai tracking'],
+      } },
+      { name: 'Dashboard quản trị', cells: {
+        1: ['demo', 'Demo Dashboard quản trị realtime'],
+        2: ['deploy', 'Triển khai Dashboard'],
+      } },
+      { name: 'Dashboard phòng ban', cells: {
+        2: ['demo', 'Demo Dashboard Marketing, Sales và Vận hành'],
+        3: ['deploy', 'Triển khai Dashboard'],
+      } },
     ],
   },
-];
-
-export const CHANGE_KINDS = {
-  keep: 'Giữ nguyên',
-  early: 'Sớm hơn',
-  change: 'Đổi cách làm',
-  merge: 'Gộp',
-  stop: 'Loại bỏ',
-  slim: 'Thu gọn',
-};
-
-export const CHANGES = [
-  { item: 'App V2', before: 'Bản demo giao diện tháng 1', now: 'Phát hành bản beta Trang chủ mới trong tháng 1 và 2, dựa trên app demo có sẵn', kind: 'early', why: 'App demo đã sẵn sàng' },
-  { item: 'Thanh toán', before: 'V1 tháng 2', now: 'Giữ nguyên', kind: 'keep', why: 'Phù hợp thứ tự ưu tiên' },
-  { item: 'E solar', before: 'Demo T01, bản tối thiểu (MVP) T02, bán thử T03, thương mại T04', now: 'Bán thử T02, triển khai thương mại T04 nếu đạt', kind: 'early', why: 'E solar đã sẵn sàng trong app' },
-  { item: 'Điện 24/7', before: 'Demo T03; MVP, thử đơn lẻ cùng thuê bao T04; thương mại T05', now: 'Thử đơn lẻ T03, kèm hồ sơ điện; khu thứ hai T05; thử gói tháng T05, bán chính thức từ H2', kind: 'change', why: 'Làm dịch vụ theo lượt trước, gói chăm sóc sau; bổ sung hồ sơ điện theo quyết định ngày 05/12' },
-  { item: 'AI chăm sóc khách hàng và bán hàng', before: 'Demo T02, MVP T03', now: 'AI giải thích hoá đơn T02; AI trong luồng E solar và Điện 24/7 T03', kind: 'change', why: 'AI phục vụ chuyển đổi trong app, không tách thành sản phẩm riêng' },
-  { item: 'Dấu chân carbon (Carbon Footprint)', before: 'V1 T04', now: 'Hiển thị một dòng CO₂ trong màn hình tiết kiệm', kind: 'merge', why: 'Người dùng quan tâm đến tiền điện nhiều hơn lượng carbon' },
-  { item: 'Tín chỉ carbon (Carbon Credit)', before: 'Demo T06', now: 'Loại khỏi phạm vi', kind: 'stop', why: 'Xa nhu cầu của hộ gia đình, pháp lý phức tạp' },
-  { item: 'Giới thiệu bạn bè (Referral)', before: 'Demo T04, V1 T05', now: 'Mời bạn V1 T03; hoa hồng theo dịch vụ T04', kind: 'early', why: 'Cơ chế tăng trưởng chính, cần chạy trước mùa cao điểm' },
-  { item: 'Hạng thành viên', before: 'MVP T05', now: 'Giữ mốc T05, bản đơn giản', kind: 'keep', why: '' },
-  { item: 'Thử thách xanh (Green Challenge)', before: 'Demo T03, thử nghiệm T05', now: 'Gộp vào thử thách tiết kiệm tuần, thử nghiệm T02', kind: 'merge', why: 'Dùng một cơ chế thay cho hai' },
-  { item: 'Minigame', before: 'Demo T04, thử nghiệm T06', now: 'Loại khỏi phạm vi', kind: 'stop', why: 'Rà soát kết luận minigame chỉ hiệu quả ngắn hạn' },
-  { item: 'Chương trình khách hàng thân thiết (Loyalty): mô hình điểm, app và cổng cho đối tác, hệ thống điểm, sàn đổi điểm', before: 'T05 và T06', now: 'Săn ưu đãi qua đối tác bán lẻ T04; sổ điểm bản tối thiểu; đối tác cửa hàng trực tiếp chuyển sang H2', kind: 'slim', why: 'Giữ đúng định hướng, phạm vi gọn hơn' },
-  { item: 'Website, tối ưu kho ứng dụng (ASO)', before: 'Demo web T02, Website V2 T03', now: 'Đường dẫn tải mới và mã QR T01; công cụ web T02 và T03', kind: 'early', why: 'Đường dẫn cũ có thể đã hỏng; website cần thu hút được người dùng mới' },
-  { item: 'Bảng quản trị (dashboard)', before: 'Chốt yêu cầu T01, MVP T02', now: 'Nối bảng quản trị mẫu với dữ liệu thật T01', kind: 'early', why: 'Bảng quản trị mẫu đã có sẵn' },
 ];

@@ -1,7 +1,7 @@
 // Dựng các bảng và hình lấy từ js/data. Chỉ dùng createElement và textContent, không dùng innerHTML.
 
 import { APPS, APP_GROUPS, CAPABILITIES, HIGHLIGHT_COLUMNS } from './data/matrix.js';
-import { MONTHS, HOT_FROM, KINDS, TRACKS, CHANGES, CHANGE_KINDS } from './data/roadmap.js';
+import { MONTHS, HOT_FROM, KINDS, GROUPS } from './data/roadmap.js';
 import { BOARD, FEATURES, LAYER_LABELS, METRICS, RISKS, LEVEL_LABELS } from './data/tables.js';
 import { APP_INDEX } from './data/apps.js';
 import { appIcon, flag, iconsFor, renderAppCards } from './apps.js';
@@ -160,16 +160,33 @@ function renderMetrics(host) {
   renderTable(host, METRICS.columns, METRICS.rows, 't t--compact');
 }
 
-/* Roadmap mới */
+/* Master Roadmap: mảng, hạng mục, ba loại ô */
+function roadmapCell(cell, monthIndex) {
+  const td = el('td', { class: monthIndex >= HOT_FROM ? 'rm-cell is-hot' : 'rm-cell' });
+  if (!cell) return td;
+  const [kind, text, note] = cell;
+  const meta = KINDS[kind];
+  const tip = `${meta.label}, ${MONTHS[monthIndex]}: ${text}${note ? `. ${note}` : ''}`;
+  td.append(el('div', { class: `rm-item rm-k--${kind}`, 'data-tip': tip }, [
+    el('span', { class: 'rm-g', 'aria-hidden': 'true' }, [meta.glyph]),
+    el('span', {}, [
+      el('span', { class: 'visually-hidden' }, [`${meta.label}: `]),
+      text,
+      note ? el('small', { class: 'rm-note' }, [note]) : null,
+    ]),
+  ]));
+  return td;
+}
+
 function renderRoadmap(host) {
   const table = el('table', { class: 'roadmap' });
   const colgroup = el('colgroup', {}, [el('col', { class: 'rm-col-track' })]);
   MONTHS.forEach(() => colgroup.append(el('col')));
   const band = el('tr', { class: 'rm-bandrow' }, [
     el('td', { colspan: String(HOT_FROM + 1), class: 'rm-band-pad' }),
-    el('td', { colspan: String(MONTHS.length - HOT_FROM), class: 'rm-band' }, ['Mùa nóng: vệ sinh điều hoà, thử thách tiết kiệm, solar']),
+    el('td', { colspan: String(MONTHS.length - HOT_FROM), class: 'rm-band' }, ['Mùa nóng']),
   ]);
-  const head = el('tr', {}, [el('th', { scope: 'col', class: 'rm-h' }, ['Mảng'])]);
+  const head = el('tr', {}, [el('th', { scope: 'col', class: 'rm-h' }, ['Hạng mục'])]);
   MONTHS.forEach((month, i) => {
     const th = el('th', { scope: 'col', class: 'rm-h' }, [month]);
     if (i === 0) th.classList.add('is-now');
@@ -177,34 +194,25 @@ function renderRoadmap(host) {
     head.append(th);
   });
   const body = el('tbody');
-  TRACKS.forEach((track) => {
-    const row = el('tr', {}, [el('th', { scope: 'row', class: 'rm-track' }, [track.name])]);
-    track.cells.forEach((cell, i) => {
-      const td = el('td', { class: i >= HOT_FROM ? 'rm-cell is-hot' : 'rm-cell' });
-      if (cell) {
-        const [kind, text] = cell;
-        const meta = KINDS[kind];
-        td.append(el('div', { class: 'rm-item', 'data-tip': `${meta.label}, ${MONTHS[i]}: ${text}` }, [
-          el('span', { class: `rm-g rm-g--${kind}`, 'aria-hidden': 'true' }, [meta.glyph]),
-          el('span', {}, [el('span', { class: 'visually-hidden' }, [`${meta.label}: `]), text]),
-        ]));
-      }
-      row.append(td);
+  GROUPS.forEach((group) => {
+    body.append(el('tr', { class: 'rm-grouprow' }, [
+      el('th', { scope: 'colgroup', colspan: String(MONTHS.length + 1), class: 'rm-group' }, [
+        el('span', { class: 'rm-group-label' }, [el('span', { class: 'rm-code' }, [group.code]), group.name]),
+      ]),
+    ]));
+    group.items.forEach((item) => {
+      const row = el('tr', {}, [el('th', { scope: 'row', class: 'rm-track' }, [item.name])]);
+      MONTHS.forEach((_, i) => row.append(roadmapCell(item.cells[i], i)));
+      body.append(row);
     });
-    body.append(row);
   });
-  table.append(el('caption', { class: 'visually-hidden' }, ['Roadmap H1/2027 theo mảng và tháng']), colgroup, el('thead', {}, [band, head]), body);
+  table.append(el('caption', { class: 'visually-hidden' }, ['Master Roadmap tháng 12/2026 đến 6/2027 theo mảng, hạng mục và tháng']), colgroup, el('thead', {}, [band, head]), body);
   host.append(el('div', { class: 'roadmap-wrap', tabindex: '0', role: 'region', 'aria-label': 'Roadmap, cuộn ngang' }, [table]));
   const legend = el('ul', { class: 'rm-legend', 'aria-label': 'Chú giải' });
   Object.entries(KINDS).forEach(([kind, meta]) => {
-    legend.append(el('li', {}, [el('span', { class: `rm-g rm-g--${kind}`, 'aria-hidden': 'true' }, [meta.glyph]), meta.label]));
+    legend.append(el('li', {}, [el('span', { class: `rm-swatch rm-k--${kind}`, 'aria-hidden': 'true' }, [meta.glyph]), meta.label]));
   });
   host.append(legend);
-}
-
-function renderChanges(host) {
-  const rows = CHANGES.map((c) => [c.item, c.before, c.now, chip(CHANGE_KINDS[c.kind], c.kind), c.why || '']);
-  renderTable(host, ['Hạng mục', 'Bản trước', 'Bản này', 'Thay đổi', 'Lý do'], rows, 't t--compact');
 }
 
 /* Rủi ro */
@@ -282,7 +290,6 @@ const RENDERERS = {
   features: renderFeatures,
   metrics: renderMetrics,
   roadmap: renderRoadmap,
-  changes: renderChanges,
   'risk-map': renderRiskMap,
   risks: renderRisks,
 };

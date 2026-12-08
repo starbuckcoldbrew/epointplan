@@ -423,13 +423,19 @@ table.roadmap { border-collapse: separate; border-spacing: 0; width: 100%; min-w
 .rm-cell { padding: 10px 8px; border-bottom: 1px solid var(--line-soft); border-left: 1px solid var(--line-soft); }
 .roadmap tbody tr:last-child > * { border-bottom: 0; }
 .rm-cell.is-hot { background: rgba(201, 242, 107, 0.08); }
-.rm-item { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 4px; align-items: start; }
-.rm-g { font-size: 13px; line-height: 1.4; font-weight: 800; }
-.rm-g--decide { color: var(--ink); }
-.rm-g--prep { color: var(--muted); }
-.rm-g--pilot { color: var(--blue-300); }
-.rm-g--ship { color: var(--blue); }
-.rm-g--review { color: var(--lime-ink); }
+.rm-item { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 4px; align-items: start; padding: 6px 7px; border-radius: 8px; border: 1px solid transparent; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.rm-g { font-size: 11px; line-height: 1.55; font-weight: 800; }
+.rm-note { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.35; color: var(--muted); }
+.rm-k--demo { background: var(--blue-100); border-color: var(--blue-200); }
+.rm-k--demo .rm-g, .rm-swatch.rm-k--demo { color: var(--blue); }
+.rm-k--research { background: rgba(201, 242, 107, 0.45); border-color: rgba(63, 99, 0, 0.25); }
+.rm-k--research .rm-g, .rm-swatch.rm-k--research { color: var(--lime-ink); }
+.rm-k--deploy { background: var(--paper); border: 1px dashed var(--muted); }
+.rm-k--deploy .rm-g, .rm-swatch.rm-k--deploy { color: var(--muted); }
+.rm-group { padding: 10px 12px 8px; text-align: left; font: 800 12.5px/1.3 var(--font-head); letter-spacing: 0.02em; background: var(--blue-50); border-bottom: 1px solid var(--line-soft); }
+.rm-group-label { position: sticky; left: 12px; display: inline-block; }
+.rm-code { display: inline-block; margin-right: 8px; color: var(--blue); }
+.rm-swatch { display: inline-grid; place-items: center; width: 22px; height: 18px; font-size: 10px; font-weight: 800; }
 .rm-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin: 14px 0 0; font-size: 13.5px; }
 .rm-legend li { display: inline-flex; gap: 6px; align-items: center; }
 
@@ -559,3 +565,10 @@ table.roadmap { border-collapse: separate; border-spacing: 0; width: 100%; min-w
   .tip { display: none; }
 }
 .services .service--later { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  table.roadmap { min-width: 760px; font-size: 12px; }
+  .roadmap .rm-col-track { width: 104px; }
+  .rm-track { padding: 10px 8px; font-size: 12.5px; }
+  .rm-cell { padding: 8px 5px; }
+}
+@media print { .rm-group-label { position: static; } }

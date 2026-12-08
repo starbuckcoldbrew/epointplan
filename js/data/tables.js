@@ -43,21 +43,25 @@ export const BOARD = [
 
 // layer: core | service | reward | none
 export const FEATURES = [
-  { name: 'Trang chủ mới: điện hôm qua, dự báo tiền điện tháng, ngân sách', layer: 'core', demo: 'Có', plan: 'Phát hành tháng 1 và 2' },
-  { name: 'Thanh toán V1: ba thao tác, QR, thẻ nội địa; thanh toán xong nhận điểm, túi quà, thêm ô theo dõi giá', layer: 'core', demo: 'Một phần (điểm trên hoá đơn)', plan: 'Phát hành tháng 2' },
-  { name: 'AI giải thích tiền điện tăng giảm', layer: 'core', demo: 'Có trợ lý AI', plan: 'Tháng 2' },
+  { name: 'Trang chủ mới: điện hôm qua, dự báo tiền điện tháng, ngân sách', layer: 'core', demo: 'Có', plan: 'App V2: demo tháng 1, triển khai tháng 2' },
+  { name: 'Thanh toán V1: ba thao tác, QR, thẻ nội địa; thanh toán xong nhận điểm, túi quà, thêm ô theo dõi giá', layer: 'core', demo: 'Một phần (điểm trên hoá đơn)', plan: 'Triển khai tháng 2 cùng App V2' },
+  { name: 'AI tư vấn, chăm sóc khách hàng, giải thích tiền điện', layer: 'core', demo: 'Có trợ lý AI', plan: 'Demo tháng 1, AI MVP tháng 2' },
   { name: 'Tiết kiệm có thưởng, xếp hạng phường', layer: 'core', demo: 'Có (xếp hạng theo mức nền)', plan: 'Thử nghiệm tháng 2, mở rộng tháng 3 và 4' },
-  { name: 'Grab thợ điện (Điện 24/7) và hồ sơ điện', layer: 'service', demo: 'Có (đặt thợ, app ePoint Thợ, hồ sơ điện)', plan: 'Thử nghiệm tháng 3' },
-  { name: 'Săn ưu đãi điện máy', layer: 'service', demo: 'Có', plan: 'Bản beta tháng 4' },
-  { name: 'E solar', layer: 'service', demo: 'Có (tích hợp trong app)', plan: 'Bán thử tháng 2, thương mại tháng 4' },
-  { name: 'Bảo hiểm điện', layer: 'service', demo: '', plan: 'Trong mục Dịch vụ, khách tự tìm hiểu; không gắn vào luồng thanh toán' },
-  { name: 'Mời bạn nhận hoa hồng', layer: 'reward', demo: 'Có (điểm từ bạn bè)', plan: 'Tháng 3 và 4' },
-  { name: 'Hạng thành viên', layer: 'reward', demo: 'Có', plan: 'Bản đơn giản tháng 5' },
+  { name: 'Grab thợ điện (Điện 24/7) và hồ sơ điện', layer: 'service', demo: 'Có (đặt thợ, app ePoint Thợ, hồ sơ điện)', plan: 'Demo tháng 2, mô hình tháng 3, pilot tháng 4' },
+  { name: 'Smart Deal Hunter (săn ưu đãi điện máy)', layer: 'service', demo: 'Có', plan: 'Demo tháng 3, mô hình tháng 4, MVP tháng 5' },
+  { name: 'E solar', layer: 'service', demo: 'Có (tích hợp trong app)', plan: 'Demo tháng 12, mô hình tháng 1, pilot tháng 2' },
+  { name: 'Bảo hiểm điện', layer: 'service', demo: '', plan: 'Demo tháng 6; khách tự tìm hiểu trong mục Dịch vụ, không gắn vào luồng thanh toán' },
+  { name: 'Home Care: vệ sinh điều hoà, máy giặt, bảo dưỡng', layer: 'service', demo: '', plan: 'Demo tháng 5' },
+  { name: 'Trạm sạc xe điện', layer: 'service', demo: '', plan: 'Demo tháng 6' },
+  { name: 'Tích, đổi điểm online và offline', layer: 'reward', demo: 'Có (điểm, túi quà)', plan: 'Demo tháng 3, mô hình tháng 4, MVP tháng 5' },
+  { name: 'Merchant App, Portal và Dashboard', layer: 'reward', demo: '', plan: 'Demo tháng 3, beta tháng 4' },
+  { name: 'Mời bạn nhận hoa hồng (Referral)', layer: 'reward', demo: 'Có (điểm từ bạn bè)', plan: 'Demo tháng 4, triển khai tháng 5' },
+  { name: 'Hạng thành viên', layer: 'reward', demo: 'Có', plan: 'Demo tháng 4, triển khai tháng 5' },
   { name: 'Vé máy bay, khách sạn', layer: 'service', demo: 'Có', plan: 'Gợi ý khảo sát, chỉ làm khi khách đã cần', later: true },
-  { name: 'Dấu chân carbon', layer: 'core', demo: '', plan: 'Gộp thành một dòng CO₂', merge: true },
-  { name: 'Thử thách xanh', layer: 'core', demo: 'Có thử thách', plan: 'Gộp vào thử thách tuần', merge: true },
-  { name: 'Tín chỉ carbon, minigame', layer: 'none', demo: '', plan: 'Loại khỏi phạm vi', stop: true },
-  { name: 'App và cổng cho đối tác cửa hàng trực tiếp', layer: 'reward', demo: '', plan: 'H2', later: true },
+  { name: 'Dấu chân carbon', layer: 'core', demo: '', plan: 'Demo tháng 5, MVP tháng 6' },
+  { name: 'Thử thách xanh (Green Challenge)', layer: 'core', demo: 'Có thử thách', plan: 'Demo tháng 5, pilot tháng 6' },
+  { name: 'Minigame', layer: 'reward', demo: '', plan: 'Demo tháng 6' },
+  { name: 'Tín chỉ carbon', layer: 'none', demo: '', plan: 'Không có trong Master Roadmap', stop: true },
 ];
 
 export const LAYER_LABELS = { core: 'Tần suất cao', service: 'Dịch vụ', reward: 'Loyalty', none: '' };
