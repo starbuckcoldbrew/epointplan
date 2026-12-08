@@ -199,6 +199,7 @@ table.matrix { border-collapse: separate; border-spacing: 0; width: 100%; min-wi
 /* Định vị */
 .positioning { position: relative; margin: 20px 0 26px; padding: 30px 32px 30px 36px; border-radius: var(--r-md); background: var(--blue-50); border-left: 4px solid var(--blue); font: 500 19px/1.6 var(--font-body); color: var(--ink); }
 .positioning p { margin: 0; }
+.positioning p + p { margin-top: 14px; font-size: 0.9em; color: var(--muted); }
 .tagline { text-wrap: balance; margin: 26px 0 8px; font: 800 clamp(26px, 1.8vw + 14px, 40px)/1.15 var(--font-head); letter-spacing: -0.025em; color: var(--blue-deep); }
 .tagline-note { font-size: 13.5px; color: var(--muted); margin-bottom: 26px; }
 .shift td:nth-child(2) { color: var(--muted); }

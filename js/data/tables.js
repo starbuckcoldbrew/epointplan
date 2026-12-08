@@ -5,90 +5,91 @@ const FILL = '[cần điền]';
 
 export const BOARD = [
   {
-    key: 'do', title: 'Làm trong H1',
+    key: 'do', title: 'Triển khai trong H1',
     cards: [
-      { what: 'Dự báo tiền tháng, ngân sách, cảnh báo trên Trang chủ', who: 'myTNB', how: 'Làm', why: 'Có dữ liệu ngày; ít app làm; myTNB có hơn 2,6 triệu đăng ký.' },
-      { what: 'So với hàng xóm, xếp hạng tiết kiệm theo phường', who: 'Opower, Taipower, KEPCO', how: 'Làm', why: 'Bằng chứng giảm 2%, nhóm dùng nhiều giảm 6,3%; app demo đã có luật xếp hạng theo mức nền.' },
-      { what: 'Thưởng nhỏ mà đều', who: 'Octopus, Kurashi TEPCO', how: 'Làm', why: 'Điểm tuần nhỏ, quà do đối tác tài trợ.' },
-      { what: 'Đặt thợ giá cố định, thợ xác minh, nền tảng bảo hành', who: 'Urban Company, Thợ Điện Máy XANH', how: 'Làm, pilot một quận', why: 'EVN CSKH và ví không có; thêm hồ sơ điện của căn nhà.' },
-      { what: 'Bán solar, theo dõi sau lắp', who: 'AGL, Octopus, myTNB (GSPARX)', how: 'Làm', why: 'E solar đã sẵn; giá trị đơn cao; theo dõi sau lắp giữ khách.' },
-      { what: 'Theo dõi giá, báo deal', who: 'Keepa, Honey, Hopper', how: 'Làm cho điện máy', why: 'Thêm lý do mở app hằng tuần; hoa hồng liên kết.' },
-      { what: 'Một app, mở cho cả người chưa là khách', who: 'SP (gom sạc xe vào app chính)', how: 'Làm', why: 'Khách vùng chưa có dữ liệu vẫn đặt thợ, săn deal. Malaysia và Thái Lan tách app thì khách bị chia nhỏ.' },
-      { what: 'Giới thiệu có thưởng sau hành vi đủ điều kiện', who: 'Octopus, EDF', how: 'Làm, thêm hoa hồng theo dịch vụ, một tầng', why: 'Vòng lặp tăng trưởng chính.' },
+      { what: 'Dự báo tiền điện tháng, ngân sách, cảnh báo trên Trang chủ', who: 'myTNB', how: 'Triển khai', why: 'ePoint có dữ liệu điện theo ngày; ít ứng dụng làm tính năng này. Tính năng ngân sách của myTNB có hơn 2,6 triệu lượt đăng ký.' },
+      { what: 'So sánh với hàng xóm, xếp hạng tiết kiệm theo phường', who: 'Opower, Taipower, KEPCO', how: 'Triển khai', why: 'Các nghiên cứu ghi nhận mức giảm 2% điện năng tiêu thụ, nhóm dùng nhiều giảm 6,3%. App demo đã có quy tắc xếp hạng theo mức nền.' },
+      { what: 'Thưởng nhỏ, đều đặn', who: 'Octopus, Kurashi TEPCO', how: 'Triển khai', why: 'Điểm thưởng hàng tuần ở mức nhỏ; quà do đối tác tài trợ.' },
+      { what: 'Đặt thợ giá cố định, thợ đã xác minh, nền tảng chịu bảo hành', who: 'Urban Company, Thợ Điện Máy XANH', how: 'Triển khai, thử ở một quận', why: 'EVN CSKH và các ví điện tử chưa có dịch vụ này. ePoint bổ sung hồ sơ điện của từng ngôi nhà.' },
+      { what: 'Bán điện mặt trời, theo dõi sau lắp đặt', who: 'AGL, Octopus, myTNB (GSPARX)', how: 'Triển khai', why: 'E solar đã sẵn sàng; giá trị đơn cao; theo dõi sau lắp đặt giúp giữ chân khách hàng.' },
+      { what: 'Theo dõi giá, báo ưu đãi', who: 'Keepa, Honey, Hopper', how: 'Triển khai cho điện máy', why: 'Tạo thêm lý do để người dùng mở app hàng tuần; ePoint nhận hoa hồng liên kết.' },
+      { what: 'Một app, mở cho cả người chưa là khách hàng', who: 'SP (gom sạc xe vào app chính)', how: 'Triển khai', why: 'Người dùng ở vùng chưa có dữ liệu điện vẫn đặt thợ và săn ưu đãi được. Malaysia và Thái Lan tách nhiều app nên tệp khách hàng bị chia nhỏ.' },
+      { what: 'Giới thiệu có thưởng sau hành vi đủ điều kiện', who: 'Octopus, EDF', how: 'Triển khai, thêm hoa hồng theo dịch vụ, chỉ một tầng', why: 'Đây là cơ chế tăng trưởng chính.' },
     ],
   },
   {
-    key: 'try', title: 'Thử nhỏ, bản nhẹ, gộp',
+    key: 'try', title: 'Thử quy mô nhỏ, bản gọn hoặc gộp',
     cards: [
-      { what: 'Gói chăm sóc nhà theo tháng', who: 'British Gas HomeCare, Kurashi TEPCO', how: 'Thử nhỏ cuối H1', why: 'Cần dữ liệu tỷ lệ dùng quyền lợi từ đơn lẻ (bài học TEPCO).' },
-      { what: 'Cửa hàng điểm, merchant', who: 'CLP Domeo, 网上国网', how: 'Bản nhẹ: điểm tiêu được khi mua deal; merchant offline để H2', why: 'Mạng merchant và tài chính điểm tốn công, chưa có nhịp mua.' },
-      { what: 'Carbon footprint, thử thách xanh', who: 'SP GreenUP, Electricity Maps', how: 'Gộp vào tiết kiệm (một dòng CO₂ ước tính)', why: 'Khách nhạy với tiền điện hơn carbon.' },
+      { what: 'Gói chăm sóc nhà theo tháng', who: 'British Gas HomeCare, Kurashi TEPCO', how: 'Thử quy mô nhỏ cuối H1', why: 'Cần có trước dữ liệu tỷ lệ dùng quyền lợi từ các đơn lẻ (bài học của TEPCO).' },
+      { what: 'Cửa hàng đổi điểm, đối tác bán hàng', who: 'CLP Domeo, 网上国网', how: 'Bản gọn: dùng điểm khi mua ưu đãi; đối tác cửa hàng trực tiếp chuyển sang H2', why: 'Xây mạng đối tác và quản lý tài chính điểm tốn nhiều công, trong khi người dùng chưa có thói quen mua qua app.' },
+      { what: 'Dấu chân carbon, thử thách xanh', who: 'SP GreenUP, Electricity Maps', how: 'Gộp vào phần tiết kiệm (một dòng CO₂ ước tính)', why: 'Người dùng quan tâm đến tiền điện nhiều hơn lượng carbon.' },
     ],
   },
   {
-    key: 'later', title: 'Để sau',
+    key: 'later', title: 'Giai đoạn sau',
     cards: [
-      { what: 'Phiên giảm đỉnh có trả tiền', who: 'Octopus, OhmConnect, AGL', how: 'Để sau', why: 'Cần EVN trả cho phần giảm đỉnh; OhmConnect đã đóng cửa.' },
+      { what: 'Giảm điện giờ cao điểm có trả tiền', who: 'Octopus, OhmConnect, AGL', how: 'Giai đoạn sau', why: 'Cần EVN chi trả cho phần điện giảm giờ cao điểm; OhmConnect đã đóng cửa.' },
     ],
   },
   {
-    key: 'stop', title: 'Không làm',
+    key: 'stop', title: 'Không triển khai',
     cards: [
-      { what: 'Giá điện linh hoạt, pin ảo', who: 'Octopus Agile, AGL VPP, Tibber', how: 'Không làm', why: 'Chưa có cơ chế thị trường cho hộ gia đình.' },
-      { what: 'Bán thiết bị đo, phần cứng', who: 'Sense, Tibber Pulse', how: 'Không làm', why: 'Sense ngừng bán thiết bị đo từ 31/12/2025.' },
-      { what: 'Tín chỉ carbon', who: 'Ngoài phạm vi các app trong nhóm (SP chỉ bán chứng chỉ năng lượng tái tạo)', how: 'Không làm', why: 'Pháp lý phức tạp, xa nhu cầu hộ.' },
+      { what: 'Giá điện linh hoạt, nhà máy điện ảo', who: 'Octopus Agile, AGL VPP, Tibber', how: 'Không triển khai', why: 'Chưa có cơ chế thị trường điện cho hộ gia đình.' },
+      { what: 'Bán thiết bị đo, phần cứng', who: 'Sense, Tibber Pulse', how: 'Không triển khai', why: 'Sense ngừng bán thiết bị đo từ 31/12/2025.' },
+      { what: 'Tín chỉ carbon', who: 'Chưa app nào trong nhóm tham chiếu làm (SP chỉ bán chứng chỉ năng lượng tái tạo)', how: 'Không triển khai', why: 'Pháp lý phức tạp, xa nhu cầu của hộ gia đình.' },
     ],
   },
 ];
 
 // layer: core | service | reward | none
 export const FEATURES = [
-  { name: 'Trang chủ mới: điện hôm qua, dự báo tiền tháng, ngân sách', layer: 'core', demo: 'Có', plan: 'Phát hành tháng 1 và 2' },
-  { name: 'Thanh toán V1: ba chạm, QR, thẻ nội địa; trả xong có điểm, túi quà, thêm món theo dõi giá', layer: 'core', demo: 'Một phần (điểm trên hoá đơn)', plan: 'Phát hành tháng 2' },
+  { name: 'Trang chủ mới: điện hôm qua, dự báo tiền điện tháng, ngân sách', layer: 'core', demo: 'Có', plan: 'Phát hành tháng 1 và 2' },
+  { name: 'Thanh toán V1: ba thao tác, QR, thẻ nội địa; thanh toán xong nhận điểm, túi quà, thêm ô theo dõi giá', layer: 'core', demo: 'Một phần (điểm trên hoá đơn)', plan: 'Phát hành tháng 2' },
   { name: 'AI giải thích tiền điện tăng giảm', layer: 'core', demo: 'Có trợ lý AI', plan: 'Tháng 2' },
-  { name: 'Tiết kiệm có thưởng, xếp hạng phường', layer: 'core', demo: 'Có (xếp hạng theo mức nền)', plan: 'Pilot tháng 2, mở rộng tháng 3 và 4' },
-  { name: 'E solar', layer: 'service', demo: 'Có (tích hợp trong app)', plan: 'Pilot bán tháng 2, thương mại tháng 4' },
-  { name: 'Điện 24/7 và hồ sơ điện', layer: 'service', demo: 'Có (đặt thợ, app ePoint Thợ, hồ sơ điện)', plan: 'Pilot tháng 3' },
-  { name: 'Săn deal điện máy', layer: 'service', demo: 'Có', plan: 'Beta tháng 4' },
+  { name: 'Tiết kiệm có thưởng, xếp hạng phường', layer: 'core', demo: 'Có (xếp hạng theo mức nền)', plan: 'Thử nghiệm tháng 2, mở rộng tháng 3 và 4' },
+  { name: 'E solar', layer: 'service', demo: 'Có (tích hợp trong app)', plan: 'Bán thử tháng 2, thương mại tháng 4' },
+  { name: 'Điện 24/7 và hồ sơ điện', layer: 'service', demo: 'Có (đặt thợ, app ePoint Thợ, hồ sơ điện)', plan: 'Thử nghiệm tháng 3' },
+  { name: 'Săn ưu đãi điện máy', layer: 'service', demo: 'Có', plan: 'Bản beta tháng 4' },
   { name: 'Mời bạn nhận hoa hồng', layer: 'reward', demo: 'Có (điểm từ bạn bè)', plan: 'Tháng 3 và 4' },
   { name: 'Hạng thành viên', layer: 'reward', demo: 'Có', plan: 'Bản đơn giản tháng 5' },
   { name: 'Khách sạn giờ chót, vé máy bay', layer: 'service', demo: 'Có', plan: 'H2, thử có điều kiện', later: true },
-  { name: 'Carbon Footprint', layer: 'core', demo: '', plan: 'Gộp thành một dòng CO₂', merge: true },
-  { name: 'Green Challenge', layer: 'core', demo: 'Có thử thách', plan: 'Gộp vào thử thách tuần', merge: true },
-  { name: 'Carbon Credit, Minigame', layer: 'none', demo: '', plan: 'Bỏ', stop: true },
-  { name: 'Merchant App/Portal offline', layer: 'reward', demo: '', plan: 'H2', later: true },
+  { name: 'Dấu chân carbon', layer: 'core', demo: '', plan: 'Gộp thành một dòng CO₂', merge: true },
+  { name: 'Thử thách xanh', layer: 'core', demo: 'Có thử thách', plan: 'Gộp vào thử thách tuần', merge: true },
+  { name: 'Tín chỉ carbon, minigame', layer: 'none', demo: '', plan: 'Loại khỏi phạm vi', stop: true },
+  { name: 'App và cổng cho đối tác cửa hàng trực tiếp', layer: 'reward', demo: '', plan: 'H2', later: true },
 ];
 
-export const LAYER_LABELS = { core: 'Lõi', service: 'Dịch vụ', reward: 'Vòng thưởng', none: '' };
+export const LAYER_LABELS = { core: 'Tần suất cao', service: 'Dịch vụ', reward: 'Loyalty', none: '' };
 
+// Cột 0 và tiêu đề cột 2, 3 ghép thành khoá tra số giả định (assumptions.js): đổi chữ ở đây thì đổi cả khoá bên đó.
 export const METRICS = {
   columns: ['Chỉ số', 'Cách đo', 'Số nền tháng 1', 'Mục tiêu tháng 6'],
   rows: [
-    ['Nhà hoạt động hằng tuần', 'Theo định nghĩa 4.1, trung bình 4 tuần', FILL, FILL],
-    ['Nhà hoạt động trong tháng (định nghĩa cũ)', 'Cửa sổ 30 ngày', FILL, FILL],
-    ['WAU/MAU', 'Người dùng tuần chia tháng', FILL, FILL],
-    ['Nhà mới liên kết mỗi tuần', 'Đếm mã điện liên kết mới, theo nguồn', FILL, FILL],
-    ['Kích hoạt 7 ngày', 'Nhà làm đủ ba bước trên nhà mới liên kết', FILL, FILL],
-    ['Giữ chân tuần 4', 'Nhà còn hoạt động ở tuần 4 trên nhóm tuần liên kết', FILL, FILL],
-    ['Giữ chân D30', 'Người dùng quay lại ngày 30', FILL, FILL],
-    ['Hoá đơn online mỗi tháng', 'Hệ thống thanh toán', FILL, FILL],
-    ['Lead solar thành hợp đồng', 'Hợp đồng ký trên lead đủ điều kiện', 'Chưa có', FILL],
-    ['Đơn Điện 24/7 hoàn thành mỗi tháng', 'Đơn đóng có nghiệm thu', 'Chưa có', FILL],
-    ['Chi phí mỗi nhà kích hoạt từ giới thiệu', 'Thưởng và hoa hồng trên nhà kích hoạt', 'Chưa có', FILL],
+    ['Hộ gia đình hoạt động hàng tuần', 'Theo định nghĩa 4.1, trung bình 4 tuần', FILL, FILL],
+    ['Hộ gia đình hoạt động trong tháng (định nghĩa cũ)', 'Hoạt động trong 30 ngày gần nhất', FILL, FILL],
+    ['WAU/MAU', 'Người dùng hoạt động tuần chia cho tháng', FILL, FILL],
+    ['Nhà mới liên kết mỗi tuần', 'Số mã điện liên kết mới, tách theo nguồn', FILL, FILL],
+    ['Kích hoạt 7 ngày', 'Số hộ làm đủ ba bước trên số hộ mới liên kết', FILL, FILL],
+    ['Giữ chân tuần 4', 'Số hộ còn hoạt động ở tuần 4, theo nhóm tuần liên kết', FILL, FILL],
+    ['Giữ chân D30', 'Tỷ lệ người dùng quay lại vào ngày 30', FILL, FILL],
+    ['Hoá đơn online mỗi tháng', 'Số liệu từ hệ thống thanh toán', FILL, FILL],
+    ['Lead solar thành hợp đồng', 'Số hợp đồng ký trên số khách hàng tiềm năng (lead) đủ điều kiện', 'Chưa có', FILL],
+    ['Đơn Điện 24/7 hoàn thành mỗi tháng', 'Đơn đã đóng và được nghiệm thu', 'Chưa có', FILL],
+    ['Chi phí mỗi nhà kích hoạt từ giới thiệu', 'Tổng thưởng và hoa hồng chia cho số hộ kích hoạt', 'Chưa có', FILL],
   ],
 };
 
 // likely: 2 = Trung bình, 3 = Cao. impact: 2 = Trung bình, 3 = Cao, 4 = Rất cao.
 export const RISKS = [
-  { short: 'Dữ liệu điện ngày gián đoạn', risk: 'Dữ liệu điện ngày từ EVN gián đoạn hoặc bị dừng (đã có lúc gián đoạn)', likely: 3, impact: 4, fix: 'Thoả thuận dữ liệu bằng văn bản; hiện trạng thái dữ liệu thiếu trên app; dịch vụ không phụ thuộc dữ liệu (thợ, deal) vẫn chạy', watch: 'Độ trễ và tỷ lệ phủ dữ liệu ngày' },
-  { short: 'EVN CSKH làm tính năng tương tự', risk: 'EVN CSKH làm thêm các tính năng tương tự', likely: 3, impact: 3, fix: 'Đi vào chỗ EVN không làm: dịch vụ sau công tơ, hồ sơ điện, deal; mời EVN làm đối tác cung cấp thợ', watch: 'Tính năng mới của EVN CSKH mỗi quý' },
-  { short: 'Sự cố thợ trong nhà khách', risk: 'Sự cố an toàn hoặc chất lượng thợ trong nhà khách', likely: 2, impact: 4, fix: 'Thợ xác minh; bảo hiểm trách nhiệm; nền tảng chịu bảo hành; quy trình xử lý sự cố', watch: 'Tỷ lệ bảo hành, khiếu nại' },
-  { short: 'Gian lận giới thiệu, pháp lý hoa hồng', risk: 'Gian lận giới thiệu, điểm; rủi ro pháp lý của hoa hồng', likely: 2, impact: 3, fix: 'Một tầng; thưởng sau hành vi đủ điều kiện; trần thưởng; pháp chế duyệt', watch: 'Tỷ lệ gian lận, chi phí mỗi nhà kích hoạt' },
-  { short: 'Nợ điểm vượt ngân sách', risk: 'Nợ điểm thưởng vượt ngân sách', likely: 2, impact: 2, fix: 'Điểm do đối tác tài trợ; hạn dùng; kiểm kê điểm cũ; đối soát tháng', watch: 'Chi phí thưởng mỗi nhà hoạt động' },
-  { short: 'Dàn trải nguồn lực', risk: 'Dàn trải nguồn lực', likely: 3, impact: 3, fix: 'Phạm vi đã cắt; cổng làm tiếp hay dừng mỗi tháng', watch: 'Số hạng mục trễ hạn' },
-  { short: 'Niềm tin thương hiệu', risk: 'Niềm tin thương hiệu (ICOM, PAYTECH; đánh giá "lừa đảo")', likely: 2, impact: 3, fix: 'Thống nhất pháp nhân hiển thị; kênh xác minh chính thức; trả lời đánh giá', watch: 'Điểm kho ứng dụng' },
-  { short: 'Dữ liệu cá nhân trong hồ sơ điện', risk: 'Dữ liệu cá nhân trong hồ sơ điện (ảnh tủ điện, sơ đồ trong nhà)', likely: 2, impact: 3, fix: 'Chỉ chủ nhà xem toàn bộ; thợ đọc khi có đơn mở và mất quyền khi đóng đơn; chủ nhà tải về hoặc xoá được', watch: 'Yêu cầu xoá, sự cố dữ liệu' },
-  { short: 'Hai vùng chưa có dữ liệu ngày', risk: 'Hai trên năm vùng chưa có dữ liệu ngày', likely: 3, impact: 2, fix: 'Dịch vụ mở cho mọi vùng', watch: 'Nhà hoạt động ở vùng EVNCPC, EVNNPC' },
+  { short: 'Dữ liệu điện theo ngày gián đoạn', risk: 'Dữ liệu điện theo ngày từ EVN bị gián đoạn hoặc dừng cung cấp (đã từng gián đoạn)', likely: 3, impact: 4, fix: 'Có thoả thuận dữ liệu bằng văn bản; app hiển thị rõ khi thiếu dữ liệu; các dịch vụ không phụ thuộc dữ liệu (đặt thợ, săn ưu đãi) vẫn hoạt động', watch: 'Độ trễ và tỷ lệ phủ của dữ liệu theo ngày' },
+  { short: 'EVN CSKH làm tính năng tương tự', risk: 'Ứng dụng EVN CSKH bổ sung các tính năng tương tự', likely: 3, impact: 3, fix: 'Tập trung vào mảng EVN không làm: dịch vụ sau công tơ, hồ sơ điện, săn ưu đãi; mời EVN làm đối tác cung cấp thợ', watch: 'Tính năng mới của EVN CSKH mỗi quý' },
+  { short: 'Sự cố khi thợ làm tại nhà khách hàng', risk: 'Sự cố an toàn hoặc chất lượng khi thợ làm việc tại nhà khách hàng', likely: 2, impact: 4, fix: 'Thợ đã xác minh; bảo hiểm trách nhiệm; nền tảng chịu bảo hành; quy trình xử lý sự cố', watch: 'Tỷ lệ bảo hành, khiếu nại' },
+  { short: 'Gian lận giới thiệu, pháp lý hoa hồng', risk: 'Gian lận khi giới thiệu và tích điểm; rủi ro pháp lý của cơ chế hoa hồng', likely: 2, impact: 3, fix: 'Chỉ một tầng giới thiệu; thưởng sau hành vi đủ điều kiện; có trần thưởng; bộ phận pháp chế duyệt', watch: 'Tỷ lệ gian lận, chi phí mỗi hộ kích hoạt' },
+  { short: 'Nợ điểm vượt ngân sách', risk: 'Nợ điểm thưởng vượt ngân sách', likely: 2, impact: 2, fix: 'Điểm do đối tác tài trợ; điểm có hạn dùng; kiểm kê điểm cũ; đối soát hàng tháng', watch: 'Chi phí thưởng trên mỗi hộ gia đình hoạt động' },
+  { short: 'Dàn trải nguồn lực', risk: 'Dàn trải nguồn lực', likely: 3, impact: 3, fix: 'Phạm vi đã thu gọn; mỗi tháng có mốc quyết định tiếp tục hay dừng', watch: 'Số hạng mục trễ hạn' },
+  { short: 'Niềm tin thương hiệu', risk: 'Niềm tin vào thương hiệu (pháp nhân hiển thị lẫn giữa ICOM và PAYTECH; có đánh giá "lừa đảo")', likely: 2, impact: 3, fix: 'Thống nhất pháp nhân hiển thị; có kênh xác minh chính thức; phản hồi các đánh giá', watch: 'Điểm đánh giá trên kho ứng dụng' },
+  { short: 'Dữ liệu cá nhân trong hồ sơ điện', risk: 'Dữ liệu cá nhân trong hồ sơ điện (ảnh tủ điện, sơ đồ trong nhà)', likely: 2, impact: 3, fix: 'Chỉ chủ nhà xem được toàn bộ; thợ chỉ đọc khi có đơn đang mở và mất quyền khi đơn đóng; chủ nhà có thể tải về hoặc xoá', watch: 'Yêu cầu xoá, sự cố dữ liệu' },
+  { short: 'Hai vùng chưa có dữ liệu theo ngày', risk: 'Hai trên năm vùng chưa có dữ liệu điện theo ngày', likely: 3, impact: 2, fix: 'Mở các dịch vụ cho mọi vùng', watch: 'Số hộ gia đình hoạt động ở vùng EVNCPC, EVNNPC' },
 ];
 
 export const LEVEL_LABELS = { 2: 'Trung bình', 3: 'Cao', 4: 'Rất cao' };
