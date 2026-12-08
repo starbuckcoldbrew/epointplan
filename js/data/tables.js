@@ -44,7 +44,7 @@ export const BOARD = [
 // layer: core | service | reward | none
 export const FEATURES = [
   { name: 'Trang chủ mới: điện hôm qua, dự báo tiền tháng, ngân sách', layer: 'core', demo: 'Có', plan: 'Phát hành tháng 1 và 2' },
-  { name: 'Thanh toán V1: ba chạm, QR, thẻ nội địa; trả xong có phiếu bốc thăm, điểm, thêm món theo dõi giá', layer: 'core', demo: 'Một phần (điểm trên hoá đơn)', plan: 'Phát hành tháng 2' },
+  { name: 'Thanh toán V1: ba chạm, QR, thẻ nội địa; trả xong có điểm, túi quà, thêm món theo dõi giá', layer: 'core', demo: 'Một phần (điểm trên hoá đơn)', plan: 'Phát hành tháng 2' },
   { name: 'AI giải thích tiền điện tăng giảm', layer: 'core', demo: 'Có trợ lý AI', plan: 'Tháng 2' },
   { name: 'Tiết kiệm có thưởng, xếp hạng phường', layer: 'core', demo: 'Có (xếp hạng theo mức nền)', plan: 'Pilot tháng 2, mở rộng tháng 3 và 4' },
   { name: 'E solar', layer: 'service', demo: 'Có (tích hợp trong app)', plan: 'Pilot bán tháng 2, thương mại tháng 4' },

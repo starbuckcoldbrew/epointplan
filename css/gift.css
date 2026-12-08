@@ -1,0 +1,51 @@
+/* 3.5 Túi quà may mắn: ảnh luồng trả tiền và bảng cơ hội trúng */
+
+.phones--gift { background: linear-gradient(160deg, #E6ECFD 0%, #F4F1FF 50%, #FFF6DC 100%); }
+.phone .gift-step { display: inline-block; margin-top: 12px; padding: 2px 10px; border-radius: 999px; background: var(--ink); color: var(--lime); font: 800 11px/1.6 var(--font-head); letter-spacing: 0.03em; }
+.phone .gift-step + b { margin-top: 6px; }
+.phone:nth-child(3) .gift-step, .phone:nth-child(4) .gift-step { background: #8A6400; color: #FFF3C4; }
+
+.prizes { margin: 6px 0 28px; padding: 20px; border-radius: var(--r-md); background: var(--paper); border: 1px solid var(--line); }
+.prizes-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.bag { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--bg); }
+.bag b { display: block; font: 750 15px/1.3 var(--font-head); color: var(--ink); }
+.bag small { font-size: 12.5px; color: var(--muted); }
+.bag-pic { flex: none; width: 30px; height: 40px; border-radius: 4px 4px 6px 6px; position: relative; box-shadow: 0 6px 10px -4px rgba(0, 0, 0, 0.35); }
+.bag-pic::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 4px); border-radius: 4px 4px 0 0; }
+.bag-pic::after { content: "e"; position: absolute; left: 50%; top: 55%; translate: -50% -50%; width: 15px; height: 15px; display: grid; place-items: center; border-radius: 50%; background: #1A1A1F; color: #fff; font: 800 10px/1 var(--font-head); }
+.bag--silver .bag-pic { background: linear-gradient(135deg, #F4F5F8, #B9BDC7 60%, #E6E8EE); }
+.bag--silver { background: #F3F4F7; }
+.bag--gold .bag-pic { background: linear-gradient(135deg, #FFE9A8, #C9971F 60%, #F5D271); }
+.bag--gold { background: #FFF6DA; border-color: #EBCB71; }
+.bag--pts { background: var(--blue-50); border-color: var(--blue-100); }
+.bag--pts .ic { width: 30px; height: 30px; color: var(--blue-deep); flex: none; }
+
+.prize-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.prize { display: grid; grid-template-columns: 116px minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+.prize:last-child { border-bottom: 0; }
+.prize-rank { justify-self: start; padding: 2px 8px; border-radius: 6px; background: var(--line-soft); font: 800 10.5px/1.5 var(--font-head); letter-spacing: 0.05em; color: var(--ink-2); }
+.prize:nth-child(-n+2) .prize-rank { background: #FFE9A8; color: #6A4A00; }
+.prize b { font: 650 14px/1.35 var(--font-head); color: var(--ink); }
+.prize--svc b::after { content: "dẫn về dịch vụ ePoint"; display: block; margin-top: 2px; font: 600 11.5px/1.3 var(--font-body); color: var(--lime-ink); }
+.prize-bars { display: grid; gap: 4px; }
+.pb { position: relative; display: flex; align-items: center; height: 14px; }
+.pb::before { content: ""; width: var(--w); min-width: 3px; height: 100%; border-radius: 0 4px 4px 0; transform-origin: left; }
+.pb--silver::before { background: #B9BDC7; }
+.pb--gold::before { background: linear-gradient(90deg, #E0B341, #C9971F); }
+.pb i { margin-left: 8px; font: 700 12px/1 var(--font-head); font-style: normal; color: var(--ink-2); white-space: nowrap; }
+.pb--gold i { color: #6A4A00; }
+
+@media (max-width: 860px) {
+  .prizes-head { grid-template-columns: minmax(0, 1fr); }
+  .prize { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 6px; }
+  .prize-rank { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .prizes { padding: 14px; }
+  .prize { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  .prizes { break-inside: avoid; }
+}

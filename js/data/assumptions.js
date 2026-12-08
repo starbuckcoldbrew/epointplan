@@ -8,7 +8,7 @@ export const ASSUMPTIONS = {
   // Tóm tắt
   'Mục tiêu nhà hoạt động hằng tuần cuối tháng 6/2027': ['75.000', 'Gấp ba số nền giả định 25.000, mức tăng thường thấy khi một app thêm lý do mở hằng tuần.'],
   'Nhà hoạt động hằng tuần hiện tại': ['25.000', 'Khoảng 20% của 120.000 người mở app mỗi tháng, tỷ lệ tuần trên tháng hay gặp ở app tiện ích dùng theo hoá đơn.'],
-  'Nguồn lực và ngân sách thưởng H1': ['12 người; thưởng 2,1 tỷ đồng', 'Đội sản phẩm, kỹ thuật, dữ liệu và vận hành dịch vụ. Thưởng gồm điểm 1,8 tỷ và giải bốc thăm 300 triệu (50 triệu mỗi tháng).'],
+  'Nguồn lực và ngân sách thưởng H1': ['12 người; thưởng 2,1 tỷ đồng', 'Đội sản phẩm, kỹ thuật, dữ liệu và vận hành dịch vụ. Thưởng gồm điểm 1,8 tỷ và quà trong túi quà 300 triệu (50 triệu mỗi tháng).'],
 
   // I. Hiện trạng
   'Quý III/2026: Hoá đơn': ['khoảng 80.000', 'Giữ nhịp trung bình quý của nửa đầu năm (158.363 chia hai).'],
@@ -27,7 +27,7 @@ export const ASSUMPTIONS = {
   'Khách chính: Số hộ': ['khoảng 330.000', 'Phần hộ liên kết ở vùng EVNHANOI, EVNHCMC, EVNSPC, khoảng 73% tổng số.'],
   'Khách phụ: Số hộ': ['khoảng 120.000', 'Phần hộ liên kết còn lại, ở vùng EVNCPC và EVNNPC.'],
   'Trả tiền điện: tỷ lệ thanh toán thành công tối thiểu': ['97', 'Mức các ví lớn ở Việt Nam đạt với thẻ đã lưu; tăng từ 88% giả định hiện nay.'],
-  'Phiếu bốc thăm: tổng giá trị giải mỗi tháng': ['50 triệu đồng', 'Khoảng 1.800 đồng trên mỗi hoá đơn ở mức 27.000 hoá đơn, ngang phí thu được mỗi hoá đơn.'],
+  'Túi quà: tổng giá trị quà mỗi tháng': ['50 triệu đồng', 'Khoảng 1.800 đồng trên mỗi hoá đơn ở mức 27.000 hoá đơn, ngang phí thu được mỗi hoá đơn. Điểm đổi túi vàng bù lại một phần.'],
   'Điểm cho mỗi hoá đơn trả trong app': ['100', 'Một điểm giả định bằng 10 đồng, nên mỗi hoá đơn tốn 1.000 đồng, dưới phí thu được.'],
   'Điểm thưởng khi trả trong ngày có hoá đơn': ['50', 'Bằng nửa điểm hoá đơn, đủ để thấy khác mà không đội chi phí.'],
   'Số ô theo dõi giá có sẵn mỗi nhà': ['1', 'Cho khách thử ngay một món; ô thứ hai trở đi phải trả tiền điện trong app.'],
@@ -110,7 +110,7 @@ export const ASSUMPTIONS = {
   'CSKH AI: phí theo lượt': ['500 đồng mỗi lượt hỏi', 'Áp cho phần vượt mức trong gói, đủ bù chi phí gọi mô hình AI.'],
   'Mini app EVN CSKH: phần Paytech giữ mỗi giao dịch': ['khoảng 1.000 đồng', 'Thấp hơn mức 1.500 đồng ở kênh ePoint vì phải chia với EVN.'],
   'Mini app EVN CSKH: khách mở mini app mỗi tháng': ['30.000', 'Khoảng 3% của hơn 1 triệu người dùng EVN CSKH, nếu mini app nằm ở mục dịch vụ.'],
-  'Loyalty: phí tài trợ mỗi chiến dịch': ['50 triệu đồng', 'Bằng ngân sách giải bốc thăm một tháng; nhà tài trợ đổi lại được hiện trên màn trả tiền.'],
+  'Loyalty: phí tài trợ mỗi chiến dịch': ['50 triệu đồng', 'Bằng ngân sách quà túi quà một tháng; nhà tài trợ đổi lại có quà mang tên mình trong túi.'],
   'Loyalty: phí merchant trên giá trị đổi điểm': ['3%', 'Mức phí hay gặp của chương trình điểm liên kết nhiều cửa hàng.'],
   'Trợ lý: tỷ lệ tự xong': ['70% câu hỏi', 'Phần lớn câu hỏi là tiền điện, lịch cắt, điểm: trợ lý đã có số để trả lời. Phần còn lại là khiếu nại và sự cố cần người.'],
   'Trợ lý: tỷ lệ ra đơn': ['5% hội thoại', 'Chỉ tính hội thoại có nút đặt dịch vụ được bấm và ra đơn; mốc đầu để đo, chỉnh sau tháng đầu chạy thật.'],

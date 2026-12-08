@@ -42,7 +42,7 @@ export const TRACKS = [
     cells: [
       null,
       ['pilot', 'Trang chủ mới (beta); audit thanh toán'],
-      ['ship', 'Thanh toán V1: phiếu bốc thăm, điểm, ô theo dõi giá'],
+      ['ship', 'Thanh toán V1: túi quà, điểm, ô theo dõi giá'],
       ['ship', 'Nhắc kỳ, trả trong ngày nhận điểm'],
       null,
       null,
