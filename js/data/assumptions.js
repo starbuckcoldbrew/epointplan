@@ -6,8 +6,7 @@
 // sáu tháng đầu 2026), khoảng 450.000 hộ liên kết, khoảng 120.000 người mở app mỗi tháng.
 export const ASSUMPTIONS = {
   // Tóm tắt
-  'Mục tiêu nhà hoạt động hằng tuần cuối tháng 6/2027': ['75.000', 'Gấp ba số nền giả định 25.000; đây là mức tăng thường thấy khi một app có thêm lý do để người dùng mở hàng tuần.'],
-  'Nhà hoạt động hằng tuần hiện tại': ['25.000', 'Khoảng 20% của 120.000 người mở app mỗi tháng. Đây là tỷ lệ tuần trên tháng thường gặp ở app tiện ích mà người dùng chỉ mở theo kỳ hoá đơn.'],
+  'Monthly Energy-Active Users hiện tại': ['khoảng 110.000', 'Thấp hơn 120.000 người mở app mỗi tháng vì chỉ tính người có hành động về năng lượng: xem điện, trả hoá đơn, xử lý cảnh báo.'],
   'Nguồn lực và ngân sách thưởng H1': ['12 người; thưởng 2,1 tỷ đồng', 'Gồm đội sản phẩm, kỹ thuật, dữ liệu và vận hành dịch vụ. Ngân sách thưởng gồm điểm 1,8 tỷ và quà trong túi quà 300 triệu (50 triệu mỗi tháng).'],
 
   // I. Hiện trạng
@@ -34,22 +33,22 @@ export const ASSUMPTIONS = {
   'Số ô theo dõi giá tối đa mỗi nhà': ['6', 'Đủ cho nửa năm thanh toán đều đặn; nhiều hơn thì thông báo giảm giá dễ gây phiền.'],
 
   // IV. Chỉ số (bảng số nền và mục tiêu)
-  'Hộ gia đình hoạt động hàng tuần: Số nền tháng 1': ['25.000', 'Bằng số hiện tại ở phần Tóm tắt.'],
-  'Hộ gia đình hoạt động hàng tuần: Mục tiêu tháng 6': ['75.000', 'Bằng mục tiêu ở phần Tóm tắt.'],
-  'Hộ gia đình hoạt động trong tháng (định nghĩa cũ): Số nền tháng 1': ['110.000', 'Thấp hơn 120.000 người mở app vì đếm theo hộ gia đình, một hộ có thể có nhiều người dùng.'],
-  'Hộ gia đình hoạt động trong tháng (định nghĩa cũ): Mục tiêu tháng 6': ['180.000', 'Tăng khoảng 60%, chậm hơn chỉ số tuần vì mục tiêu chính là tăng tần suất sử dụng.'],
-  'WAU/MAU: Số nền tháng 1': ['23%', '25.000 trên 110.000.'],
-  'WAU/MAU: Mục tiêu tháng 6': ['42%', '75.000 trên 180.000.'],
+  'Hộ gia đình hoạt động hàng tuần (WAH): Số nền tháng 1': ['25.000', 'Khoảng 20% của 120.000 người mở app mỗi tháng, tỷ lệ tuần trên tháng thường gặp ở app tiện ích dùng theo kỳ hoá đơn.'],
+  'Hộ gia đình hoạt động hàng tuần (WAH): Mục tiêu tháng 6': ['75.000', 'Mức tham khảo gấp ba số nền; chỉ chốt nếu WAH được chọn làm chỉ số chính sau khi có dữ liệu thật.'],
+  'Monthly Energy-Active Users: Số nền tháng 1': ['110.000', 'Bằng số hiện tại ở phần Tóm tắt.'],
+  'Monthly Energy-Active Users: Mục tiêu tháng 6': ['180.000', 'Tăng khoảng 60%; mức tham khảo, chốt lại sau khi có số nền thật.'],
+  'WAH trên Monthly Energy-Active Users: Số nền tháng 1': ['23%', '25.000 trên 110.000.'],
+  'WAH trên Monthly Energy-Active Users: Mục tiêu tháng 6': ['42%', '75.000 trên 180.000.'],
   'Nhà mới liên kết mỗi tuần: Số nền tháng 1': ['2.500', 'Nhịp liên kết tự nhiên khi chưa có tính năng mời bạn và công cụ web.'],
   'Nhà mới liên kết mỗi tuần: Mục tiêu tháng 6': ['6.000', 'Có thêm tính năng mời bạn, công cụ web và các đợt ra mắt theo phường.'],
   'Kích hoạt 7 ngày: Số nền tháng 1': ['30%', 'Nhiều hộ liên kết chỉ để thanh toán một hoá đơn.'],
   'Kích hoạt 7 ngày: Mục tiêu tháng 6': ['50%', 'Nhờ Trang chủ mới và ba bước kích hoạt rõ ràng.'],
   'Giữ chân tuần 4: Số nền tháng 1': ['20%', 'Gần mức D30 hiện nay vì người dùng chỉ quay lại theo kỳ hoá đơn.'],
-  'Giữ chân tuần 4: Mục tiêu tháng 6': ['35%', 'Điểm thưởng hàng tuần và xếp hạng phường tạo lý do để người dùng quay lại.'],
+  'Giữ chân tuần 4: Mục tiêu tháng 6': ['35%', 'Trang chủ mới, cảnh báo và dịch vụ tạo lý do quay lại; điểm thưởng chỉ bổ trợ.'],
   'Giữ chân D30: Số nền tháng 1': ['9%', 'Bằng số nền giữ chân hiện có; đo lại theo bảng ở mục 1.2.'],
-  'Giữ chân D30: Mục tiêu tháng 6': ['18%', 'Gấp đôi số nền; mức tăng thường thấy khi có thêm cơ chế thưởng hàng tuần.'],
-  'Hoá đơn online mỗi tháng: Số nền tháng 1': ['27.000', 'Theo nhịp cuối năm 2026.'],
-  'Hoá đơn online mỗi tháng: Mục tiêu tháng 6': ['45.000', 'Nhờ thanh toán nhanh, có thưởng sau khi thanh toán và nhắc kỳ; tương đương 10% số hộ đã liên kết.'],
+  'Giữ chân D30: Mục tiêu tháng 6': ['18%', 'Gấp đôi số nền; mức tăng thường thấy khi ứng dụng có thêm lý do quay lại ngoài kỳ hoá đơn.'],
+  'Online Paid Bills mỗi tháng: Số nền tháng 1': ['27.000', 'Theo nhịp cuối năm 2026.'],
+  'Online Paid Bills mỗi tháng: Mục tiêu tháng 6': ['45.000', 'Nhờ thanh toán nhanh, có thưởng sau khi thanh toán và nhắc kỳ; tương đương 10% số hộ đã liên kết.'],
   'Lead solar thành hợp đồng: Mục tiêu tháng 6': ['10%', 'Tỷ lệ lead thành khảo sát 40% nhân tỷ lệ khảo sát thành hợp đồng 25%.'],
   'Đơn Điện 24/7 hoàn thành mỗi tháng: Mục tiêu tháng 6': ['600', 'Hai khu vực, mỗi khu khoảng 10 đơn mỗi ngày.'],
   'Chi phí mỗi nhà kích hoạt từ giới thiệu: Mục tiêu tháng 6': ['60.000 đồng', 'Thấp hơn khoảng 30% so với chi phí thu hút một người dùng tích cực qua quảng cáo.'],
@@ -57,6 +56,7 @@ export const ASSUMPTIONS = {
   // V. Tăng trưởng
   '% hoa hồng mời bạn trên mỗi đơn dịch vụ': ['5', 'Nằm trong phần doanh thu ePoint giữ lại (khoảng 15% với Điện 24/7) nên ePoint vẫn có lãi.'],
   'Số tháng người mời được hưởng hoa hồng': ['6', 'Đủ dài để người mời nhận được tiền thực tế, đủ ngắn để giới hạn chi phí.'],
+  'Túi quà: chênh tỷ lệ trả tháng sau': ['5', 'Đủ lớn để phân biệt với dao động tự nhiên giữa các tháng khi mỗi nhóm có vài nghìn hoá đơn.'],
   'Số phường làm điểm đầu ở Hà Nội và TP.HCM': ['6', 'Ba phường mỗi thành phố, chọn nơi có nhiều nhà riêng và nhiều hộ đã liên kết.'],
   'Ngưỡng nhà hoạt động hằng tuần để mở phường mới': ['500', 'Đủ đông để bảng xếp hạng phường có ý nghĩa và thợ có việc đều.'],
 

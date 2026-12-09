@@ -21,8 +21,8 @@ export const BOARD = [
     key: 'try', title: 'Thử quy mô nhỏ, bản gọn hoặc gộp',
     cards: [
       { what: 'Gói chăm sóc nhà theo tháng', who: 'British Gas HomeCare, Kurashi TEPCO', how: 'Thử quy mô nhỏ cuối H1', why: 'Cần có trước dữ liệu tỷ lệ dùng quyền lợi từ các đơn lẻ (bài học của TEPCO).' },
-      { what: 'Cửa hàng đổi điểm, đối tác bán hàng', who: 'CLP Domeo, 网上国网', how: 'Bản gọn: dùng điểm khi mua ưu đãi; đối tác cửa hàng trực tiếp chuyển sang H2', why: 'Xây mạng đối tác và quản lý tài chính điểm tốn nhiều công, trong khi người dùng chưa có thói quen mua qua app.' },
-      { what: 'Dấu chân carbon, thử thách xanh', who: 'SP GreenUP, Electricity Maps', how: 'Gộp vào phần tiết kiệm (một dòng CO₂ ước tính)', why: 'Người dùng quan tâm đến tiền điện nhiều hơn lượng carbon.' },
+      { what: 'Cửa hàng đổi điểm, đối tác bán hàng', who: 'CLP Domeo, 网上国网', how: 'Demo online và offline tháng 3 theo Master Roadmap', why: 'Merchant Loyalty mở mạng đối tác và nguồn thu từ merchant.' },
+      { what: 'Dấu chân carbon, thử thách xanh', who: 'SP GreenUP, Electricity Maps', how: 'Hai tính năng riêng, demo tháng 5 theo Master Roadmap', why: 'Green Living tạo giá trị sử dụng và tương tác.' },
     ],
   },
   {
@@ -41,43 +41,46 @@ export const BOARD = [
   },
 ];
 
-// layer: core | service | reward | none
+// layer: nhóm trong Master Roadmap (energy | ai | service | shop | benefit | green | none)
 export const FEATURES = [
-  { name: 'Trang chủ mới: điện hôm qua, dự báo tiền điện tháng, ngân sách', layer: 'core', demo: 'Có', plan: 'App V2: demo tháng 1, triển khai tháng 2' },
-  { name: 'Thanh toán V1: ba thao tác, QR, thẻ nội địa; thanh toán xong nhận điểm, túi quà, thêm ô theo dõi giá', layer: 'core', demo: 'Một phần (điểm trên hoá đơn)', plan: 'Triển khai tháng 2 cùng App V2' },
-  { name: 'AI tư vấn, chăm sóc khách hàng, giải thích tiền điện', layer: 'core', demo: 'Có trợ lý AI', plan: 'Demo tháng 1, AI MVP tháng 2' },
-  { name: 'Tiết kiệm có thưởng, xếp hạng phường', layer: 'core', demo: 'Có (xếp hạng theo mức nền)', plan: 'Thử nghiệm tháng 2, mở rộng tháng 3 và 4' },
+  { name: 'Trang chủ mới: điện hôm qua, dự báo tiền điện tháng, ngân sách', layer: 'energy', demo: 'Có', plan: 'App V2: demo tháng 1, triển khai tháng 2' },
+  { name: 'Thanh toán V1: ba thao tác, QR, thẻ nội địa; thanh toán xong nhận điểm, túi quà, thêm ô theo dõi giá', layer: 'energy', demo: 'Một phần (điểm trên hoá đơn)', plan: 'Triển khai tháng 2 cùng App V2' },
+  { name: 'AI tư vấn, chăm sóc khách hàng, giải thích tiền điện', layer: 'ai', demo: 'Có trợ lý AI', plan: 'Demo tháng 1, AI MVP tháng 2' },
+  { name: 'Tiết kiệm có thưởng, xếp hạng phường', layer: 'benefit', demo: 'Có (xếp hạng theo mức nền)', plan: 'Giả thuyết thử nghiệm sau App V2; không có mốc riêng trong Master Roadmap', trial: true },
   { name: 'Grab thợ điện (Điện 24/7) và hồ sơ điện', layer: 'service', demo: 'Có (đặt thợ, app ePoint Thợ, hồ sơ điện)', plan: 'Demo tháng 2, mô hình tháng 3, pilot tháng 4' },
-  { name: 'Smart Deal Hunter (săn ưu đãi điện máy)', layer: 'service', demo: 'Có', plan: 'Demo tháng 3, mô hình tháng 4, MVP tháng 5' },
+  { name: 'Smart Deal Hunter: điện máy, khách sạn, vé máy bay', layer: 'shop', demo: 'Có', plan: 'Demo tháng 3 cả ba mảng, mô hình tháng 4, MVP tháng 5 với điện máy trước' },
   { name: 'E solar', layer: 'service', demo: 'Có (tích hợp trong app)', plan: 'Demo tháng 12, mô hình tháng 1, pilot tháng 2' },
-  { name: 'Bảo hiểm điện', layer: 'service', demo: '', plan: 'Demo tháng 6; khách tự tìm hiểu trong mục Dịch vụ, không gắn vào luồng thanh toán' },
+  { name: 'Bảo hiểm điện, cháy nổ, nhà ở', layer: 'shop', demo: 'Có (chợ bảo hiểm)', plan: 'Demo tháng 6; khách tự tìm hiểu trong mục Dịch vụ, không gắn vào luồng thanh toán' },
   { name: 'Home Care: vệ sinh điều hoà, máy giặt, bảo dưỡng', layer: 'service', demo: '', plan: 'Demo tháng 5' },
-  { name: 'Trạm sạc xe điện', layer: 'service', demo: '', plan: 'Demo tháng 6' },
-  { name: 'Tích, đổi điểm online và offline', layer: 'reward', demo: 'Có (điểm, túi quà)', plan: 'Demo tháng 3, mô hình tháng 4, MVP tháng 5' },
-  { name: 'Merchant App, Portal và Dashboard', layer: 'reward', demo: '', plan: 'Demo tháng 3, beta tháng 4' },
-  { name: 'Mời bạn nhận hoa hồng (Referral)', layer: 'reward', demo: 'Có (điểm từ bạn bè)', plan: 'Demo tháng 4, triển khai tháng 5' },
-  { name: 'Hạng thành viên', layer: 'reward', demo: 'Có', plan: 'Demo tháng 4, triển khai tháng 5' },
-  { name: 'Vé máy bay, khách sạn', layer: 'service', demo: 'Có', plan: 'Gợi ý khảo sát, chỉ làm khi khách đã cần', later: true },
-  { name: 'Dấu chân carbon', layer: 'core', demo: '', plan: 'Demo tháng 5, MVP tháng 6' },
-  { name: 'Thử thách xanh (Green Challenge)', layer: 'core', demo: 'Có thử thách', plan: 'Demo tháng 5, pilot tháng 6' },
-  { name: 'Minigame', layer: 'reward', demo: '', plan: 'Demo tháng 6' },
+  { name: 'EV Charging: tìm, thuê, lắp trạm sạc tại nhà', layer: 'service', demo: '', plan: 'Demo tháng 6' },
+  { name: 'Tích, đổi điểm online và offline', layer: 'shop', demo: 'Có (điểm, túi quà)', plan: 'Demo tháng 3, mô hình tháng 4, MVP tháng 5' },
+  { name: 'Merchant App, Portal và Dashboard', layer: 'shop', demo: '', plan: 'Demo tháng 3, beta tháng 4' },
+  { name: 'Mời bạn nhận hoa hồng (Referral)', layer: 'benefit', demo: 'Có (điểm từ bạn bè)', plan: 'Demo tháng 4, triển khai tháng 5' },
+  { name: 'Hạng thành viên', layer: 'benefit', demo: 'Có', plan: 'Demo tháng 4, triển khai tháng 5' },
+    { name: 'Carbon Footprint (dấu chân carbon)', layer: 'green', demo: '', plan: 'Demo tháng 5, MVP tháng 6' },
+  { name: 'Green Challenge (thử thách xanh)', layer: 'green', demo: 'Có thử thách', plan: 'Demo tháng 5, pilot tháng 6' },
+  { name: 'Minigame', layer: 'benefit', demo: '', plan: 'Demo tháng 6' },
   { name: 'Tín chỉ carbon', layer: 'none', demo: '', plan: 'Không có trong Master Roadmap', stop: true },
 ];
 
-export const LAYER_LABELS = { core: 'Tần suất cao', service: 'Dịch vụ', reward: 'Loyalty', none: '' };
+export const LAYER_LABELS = {
+  energy: 'Smart Energy', ai: 'AI Assistant', service: 'Energy Services', shop: 'Loyalty & Shopping',
+  benefit: 'Member Benefits', green: 'Green Living', none: '',
+};
 
 // Cột 0 và tiêu đề cột 2, 3 ghép thành khoá tra số giả định (assumptions.js): đổi chữ ở đây thì đổi cả khoá bên đó.
 export const METRICS = {
   columns: ['Chỉ số', 'Cách đo', 'Số nền tháng 1', 'Mục tiêu tháng 6'],
   rows: [
-    ['Hộ gia đình hoạt động hàng tuần', 'Theo định nghĩa 4.1, trung bình 4 tuần', FILL, FILL],
-    ['Hộ gia đình hoạt động trong tháng (định nghĩa cũ)', 'Hoạt động trong 30 ngày gần nhất', FILL, FILL],
-    ['WAU/MAU', 'Người dùng hoạt động tuần chia cho tháng', FILL, FILL],
+    ['Monthly Energy-Active Users', 'North Star ứng viên: hành động có giá trị về năng lượng trong 30 ngày', FILL, FILL],
+    ['Hộ gia đình hoạt động hàng tuần (WAH)', 'Thử nghiệm, theo định nghĩa 4.1, trung bình 4 tuần', FILL, FILL],
+    ['WAH trên Monthly Energy-Active Users', 'Tỷ lệ người dùng tháng đã thành thói quen tuần', FILL, FILL],
     ['Nhà mới liên kết mỗi tuần', 'Số mã điện liên kết mới, tách theo nguồn', FILL, FILL],
     ['Kích hoạt 7 ngày', 'Số hộ làm đủ ba bước trên số hộ mới liên kết', FILL, FILL],
     ['Giữ chân tuần 4', 'Số hộ còn hoạt động ở tuần 4, theo nhóm tuần liên kết', FILL, FILL],
     ['Giữ chân D30', 'Tỷ lệ người dùng quay lại vào ngày 30', FILL, FILL],
-    ['Hoá đơn online mỗi tháng', 'Số liệu từ hệ thống thanh toán', FILL, FILL],
+    ['Online Paid Bills mỗi tháng', 'Số hoá đơn thanh toán online, từ hệ thống thanh toán', FILL, FILL],
+    ['Doanh thu, contribution margin từng dịch vụ', 'Báo cáo lãi lỗ theo dịch vụ (phần VI)', 'Chưa có', FILL],
     ['Lead solar thành hợp đồng', 'Số hợp đồng ký trên số khách hàng tiềm năng (lead) đủ điều kiện', 'Chưa có', FILL],
     ['Đơn Điện 24/7 hoàn thành mỗi tháng', 'Đơn đã đóng và được nghiệm thu', 'Chưa có', FILL],
     ['Chi phí mỗi nhà kích hoạt từ giới thiệu', 'Tổng thưởng và hoa hồng chia cho số hộ kích hoạt', 'Chưa có', FILL],

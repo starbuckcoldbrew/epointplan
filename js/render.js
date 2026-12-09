@@ -1,7 +1,7 @@
 // Dựng các bảng và hình lấy từ js/data. Chỉ dùng createElement và textContent, không dùng innerHTML.
 
 import { APPS, APP_GROUPS, CAPABILITIES, HIGHLIGHT_COLUMNS } from './data/matrix.js';
-import { MONTHS, HOT_FROM, KINDS, GROUPS } from './data/roadmap.js';
+import { MONTHS, HOT_FROM, KINDS, LAYERS, GROUPS } from './data/roadmap.js';
 import { BOARD, FEATURES, LAYER_LABELS, METRICS, RISKS, LEVEL_LABELS } from './data/tables.js';
 import { APP_INDEX } from './data/apps.js';
 import { appIcon, flag, iconsFor, renderAppCards } from './apps.js';
@@ -150,10 +150,11 @@ function renderFeatures(host) {
     if (f.stop) plan = chip(f.plan, 'stop');
     else if (f.merge) plan = el('span', {}, [chip('Gộp', 'merge'), ` ${f.plan}`]);
     else if (f.later) plan = el('span', {}, [chip('Để sau', 'later'), ` ${f.plan}`]);
+    else if (f.trial) plan = el('span', {}, [chip('Thử nghiệm', 'merge'), ` ${f.plan}`]);
     const layer = LAYER_LABELS[f.layer] ? chip(LAYER_LABELS[f.layer], f.layer) : '';
     return [f.name, layer, f.demo || 'Chưa', plan];
   });
-  renderTable(host, ['Tính năng', 'Tầng', 'Đã có trong app demo', 'Kế hoạch H1'], rows, 't t--compact');
+  renderTable(host, ['Tính năng', 'Nhóm', 'Đã có trong app demo', 'Kế hoạch H1'], rows, 't t--compact');
 }
 
 function renderMetrics(host) {
@@ -208,9 +209,15 @@ function renderRoadmap(host) {
   });
   table.append(el('caption', { class: 'visually-hidden' }, ['Master Roadmap tháng 12/2026 đến 6/2027 theo mảng, hạng mục và tháng']), colgroup, el('thead', {}, [band, head]), body);
   host.append(el('div', { class: 'roadmap-wrap', tabindex: '0', role: 'region', 'aria-label': 'Roadmap, cuộn ngang' }, [table]));
-  const legend = el('ul', { class: 'rm-legend', 'aria-label': 'Chú giải' });
-  Object.entries(KINDS).forEach(([kind, meta]) => {
-    legend.append(el('li', {}, [el('span', { class: `rm-swatch rm-k--${kind}`, 'aria-hidden': 'true' }, [meta.glyph]), meta.label]));
+  const legend = el('div', { class: 'rm-legend rm-legend--layers', role: 'list', 'aria-label': 'Chú giải' });
+  LAYERS.forEach((layer) => {
+    const items = Object.entries(KINDS).filter(([, meta]) => meta.layer === layer.key);
+    legend.append(el('div', { class: `rm-layer rm-layer--${layer.key}`, role: 'listitem' }, [
+      el('b', {}, [layer.label]),
+      el('ul', {}, items.map(([kind, meta]) => el('li', {}, [
+        el('span', { class: `rm-swatch rm-k--${kind}`, 'aria-hidden': 'true' }, [meta.glyph]), meta.label,
+      ]))),
+    ]));
   });
   host.append(legend);
 }
