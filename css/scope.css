@@ -24,31 +24,6 @@
 .lrole--merchant { background: rgba(201, 242, 107, 0.35); }
 
 /* Hệ sinh thái sản phẩm (mục 3.6) */
-.eco { display: grid; gap: 8px; margin: 18px 0 24px; padding: 18px; border-radius: var(--r-lg); background: var(--blue-50); border: 1px solid var(--blue-100); }
-.eco-title { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.eco-title b { font: 800 20px/1.2 var(--font-head); color: var(--navy); }
-.eco-title span { font-size: 13.5px; color: var(--muted); }
-.eco-band { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 4px 18px; padding: 14px 18px; border-radius: var(--r-sm); }
-.eco-band h4 { margin: 0; font-size: 16px; color: inherit; }
-.eco-band p { margin: 0; font-size: 14px; line-height: 1.5; }
-.eco-band .eco-k { grid-row: span 2; font: 750 11.5px/1.35 var(--font-head); letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.85; }
-.eco-band--mkt .eco-k, .eco-band--base .eco-k { grid-row: auto; }
-.eco-band--core { background: var(--blue); color: #F4F7FF; }
-.eco-band--ai { background: var(--navy); color: #F4F7FF; }
-.eco-band--mkt { background: #fff; border: 1px solid var(--blue-100); color: var(--ink-2); }
-.eco-band--base { background: var(--ink); color: #E8EAF0; }
-.eco-cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.eco-cat { padding: 14px 16px; border-radius: var(--r-sm); background: #fff; border: 1px solid var(--blue-100); }
-.eco-cat h4 { margin: 0 0 8px; font-size: 15px; }
-.eco-cat h4 small { display: block; font: 600 12px/1.4 var(--font-body); color: var(--muted); margin-top: 2px; }
-.eco-cat ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
-.eco-cat li { display: flex; align-items: center; gap: 8px; }
-.eco-cat li::before, .eco-dot { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--blue-300); }
-.eco-cat li.is-core { font-weight: 650; }
-.eco-cat li.is-core::before, .eco-dot { background: var(--lime); border-color: var(--lime-ink); }
-.eco-cat--shop { background: rgba(201, 242, 107, 0.18); }
-.eco-legend { margin: 2px 0 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-.eco-dot { display: inline-block; }
 
 /* Hai lớp roadmap (mục 7.2) */
 .tracks2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 16px 0 22px; padding: 14px; border-radius: var(--r-md); border: 1px solid var(--line-soft); background: #fff; }
@@ -102,13 +77,10 @@
   .retain-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .retain-step--5 { grid-column: 1 / -1; }
   .retain-step::after { display: none; }
-  .eco-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .eco-band { grid-template-columns: minmax(0, 1fr); }
-  .eco-band .eco-k { grid-row: auto; }
   .months--split .month { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
 @media (max-width: 600px) {
-  .roles2, .rm-legend--layers, .eco-cats { grid-template-columns: minmax(0, 1fr); }
+  .roles2, .rm-legend--layers { grid-template-columns: minmax(0, 1fr); }
   .retain-steps { grid-template-columns: minmax(0, 1fr); }
   .tag--try { margin-left: 0; }
   .own { white-space: normal; }
@@ -116,5 +88,5 @@
   .loop-head:has(.tag--try) { flex-wrap: wrap; }
 }
 @media print {
-  .retain, .roles2, .eco, .tracks2, .months--split .month { break-inside: avoid; }
+  .retain, .roles2, .tracks2, .months--split .month { break-inside: avoid; }
 }
