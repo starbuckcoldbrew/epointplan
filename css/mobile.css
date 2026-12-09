@@ -10,6 +10,9 @@
   .v-pc { display: none !important; }
   .v-m { display: contents; }
 
+  /* Bìa: chỉ giữ tên và tiêu đề */
+  .cover-lede, .cover-meta { display: none; }
+
   /* Chữ và khoảng cách */
   body { font-size: 16px; line-height: 1.6; }
   .paper { padding: 0 16px 120px; }
