@@ -1,4 +1,4 @@
-# ePoint Super App: Chiến lược và Roadmap H1/2027
+# ePoint – Smart Energy & Home Living Platform: Chiến lược và Roadmap H1/2027
 
 Trang HTML tĩnh, mở `index.html` qua một máy chủ tĩnh bất kỳ (trang dùng ES module nên không mở trực tiếp bằng `file://`).
 

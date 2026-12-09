@@ -25,6 +25,7 @@
 .cover-kicker { display: inline-flex; align-items: center; gap: 10px; font: 700 13px/1 var(--font-head); letter-spacing: 0.04em; color: var(--lime); margin-bottom: 26px; }
 .cover-kicker img { width: 28px; height: 28px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); }
 .cover h1 { font: 800 clamp(40px, 3.8vw + 8px, 76px)/0.98 var(--font-head); letter-spacing: -0.035em; margin: 0; color: #fff; }
+.cover h1 .h1-sub { display: block; margin-top: 10px; font-size: 0.46em; line-height: 1.1; letter-spacing: -0.02em; color: #C9F25A; }
 .cover-sub { font: 650 clamp(20px, 1.2vw + 12px, 28px)/1.25 var(--font-head); color: #DCE6FF; margin: 14px 0 22px; letter-spacing: -0.01em; }
 .cover-lede { max-width: 560px; font-size: 18px; line-height: 1.6; color: #E8EEFF; margin-bottom: 32px; }
 .cover-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; border-top: 1px solid rgba(255, 255, 255, 0.22); }
