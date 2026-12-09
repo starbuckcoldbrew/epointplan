@@ -10,6 +10,10 @@
   .v-pc { display: none !important; }
   .v-m { display: contents; }
 
+  /* Phần chỉ có trên máy tính */
+  .m-hide { display: none !important; }
+  .toc ol ol:not(:has(li:not(.m-hide))) { display: none !important; }
+
   /* Bìa: chỉ giữ tên và tiêu đề */
   .cover-lede, .cover-meta { display: none; }
 

@@ -35,7 +35,7 @@ function buildToc() {
     if (subs.length) {
       const sub = make('ol');
       subs.forEach((h3) => {
-        const subItem = make('li');
+        const subItem = make('li', h3.classList.contains('m-hide') ? 'm-hide' : '');
         const subLink = make('a', '', h3.dataset.toc || text(h3));
         subLink.href = `#${h3.id}`;
         subItem.append(subLink);
@@ -57,7 +57,8 @@ function watchToc(headings) {
   const update = () => {
     queued = false;
     const line = Math.min(window.innerHeight * 0.4, 360);
-    const passed = headings.filter((h) => h.el.getBoundingClientRect().top <= line);
+    // Tiêu đề bị ẩn (chỉ có trên máy tính) không có hộp, bỏ qua.
+    const passed = headings.filter((h) => h.el.getClientRects().length && h.el.getBoundingClientRect().top <= line);
     const current = passed[passed.length - 1] || headings[0];
     if (current === last) return;
     last = current;
