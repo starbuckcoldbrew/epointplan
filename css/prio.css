@@ -1,0 +1,51 @@
+/* Mục 2.1: thứ tự ưu tiên sản phẩm theo định hướng của Ban lãnh đạo.
+   Sáu bậc, đậm dần về đầu: làm chắc dữ liệu và giá trị hằng ngày trước, Merchant và Loyalty sau cùng. */
+
+.tagline--chain { font-size: clamp(20px, 0.9vw + 14px, 27px); line-height: 1.3; letter-spacing: -0.015em; }
+.prio { margin: 8px 0 28px; padding: 20px; border-radius: var(--r-lg); background: var(--blue-50); border: 1px solid var(--blue-100); }
+.prio-k { margin: 0 0 14px; font: 750 12px/1.3 var(--font-head); letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-deep); }
+.prio-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; counter-reset: prio; }
+
+.prio-step {
+  --tone: var(--blue);
+  position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-content: start;
+  padding: 16px 16px 14px; border-radius: 16px; background: #fff; border: 1px solid var(--blue-100);
+}
+.prio-step:nth-child(-n+2) { --tone: var(--navy); border-color: var(--blue-200); box-shadow: 0 10px 24px -18px rgba(27, 58, 154, 0.55); }
+.prio-step:nth-child(n+5) { --tone: var(--blue-300); }
+.prio-step:last-child { background: transparent; border-style: dashed; border-color: var(--blue-200); }
+
+.prio-n { position: absolute; top: 14px; right: 14px; font: 800 12px/1 var(--font-head); color: var(--blue-300); }
+.prio-ic { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--tone); color: #fff; }
+.prio-step:last-child .prio-ic { background: var(--blue-100); color: var(--blue-deep); }
+.prio .prio-ic .ic { width: 22px; height: 22px; color: #fff; }
+.prio .prio-step:last-child .prio-ic .ic { color: var(--blue-deep); }
+.prio-step b { font: 800 15.5px/1.3 var(--font-head); color: var(--ink); padding-right: 22px; }
+.prio-step small { font: 650 12.5px/1.35 var(--font-body); color: var(--blue-deep); }
+.prio-step p { grid-column: 1 / -1; margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
+.prio-note { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: #fff; border-left: 3px solid var(--lime-ink); font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.prio-sub { margin: 6px 0 -12px; font: 750 15px/1.3 var(--font-head); color: var(--ink); }
+
+@media (max-width: 900px) {
+  .prio-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .prio { padding: 14px 12px; }
+  .prio-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .prio-step { padding: 12px 12px 12px; border-radius: 0; border-width: 0 0 1px; box-shadow: none; background: transparent; }
+  .prio-step:nth-child(-n+2) { box-shadow: none; }
+  .prio-step:last-child { border-bottom: 0; }
+  .prio-step::before { content: ""; position: absolute; left: 31px; top: 54px; bottom: -12px; border-left: 2px dashed var(--blue-200); }
+  .prio-step:last-child::before { display: none; }
+  .prio-step p { grid-column: 2; margin-top: 4px; font-size: 15px; }
+  .prio-step b { font-size: 16px; }
+  .prio-note { font-size: 15px; }
+  .prio-sub { font-size: 16px; }
+}
+
+@media print {
+  .prio { break-inside: avoid; }
+  .prio-ic { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
