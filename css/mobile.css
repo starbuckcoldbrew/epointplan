@@ -1,5 +1,5 @@
 /* Bản điện thoại. Máy tính giữ nguyên chữ và bố cục; dưới 640 px trang dùng chữ rút gọn (.v-m),
-   bảng thành thẻ, ma trận và roadmap thành danh sách, mục lục mở từ nút nổi góc dưới trái. */
+   bảng thành thẻ, ma trận và roadmap thành danh sách, mục lục mở từ nút nổi góc dưới phải. */
 
 /* Hai bản chữ: lớp bọc không tạo hộp, nên bố cục như khi không có lớp bọc */
 .v-pc { display: contents; }
@@ -33,10 +33,10 @@
   .dash-live-link { display: inline-flex; align-items: center; min-height: 44px; }
   .btn--menu { display: none !important; }
 
-  /* Thanh menu dưới, góc trái */
+  /* Thanh menu dưới, góc phải */
   .dock {
-    display: flex; gap: 8px;
-    position: fixed; z-index: 45; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: row-reverse; gap: 8px;
+    position: fixed; z-index: 45; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
   }
   .dock-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -60,16 +60,16 @@
   .toc-open .dock-burger i:nth-child(2) { opacity: 0; }
   .toc-open .dock-burger i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-  /* Popup mục lục bật lên từ nút, góc dưới trái */
+  /* Popup mục lục bật lên từ nút, góc dưới phải */
   .toc {
-    position: fixed; z-index: 44; top: auto; right: auto;
-    left: 12px; bottom: calc(76px + env(safe-area-inset-bottom));
+    position: fixed; z-index: 44; top: auto; left: auto;
+    right: 12px; bottom: calc(76px + env(safe-area-inset-bottom));
     width: min(340px, calc(100vw - 24px)); max-height: min(70dvh, 560px);
     overflow: auto; overscroll-behavior: contain;
     padding: 14px 10px 10px; border-radius: 22px;
     background: var(--paper); border: 1px solid var(--line);
     box-shadow: 0 30px 60px -20px rgba(13, 13, 15, 0.35);
-    transform-origin: 24px calc(100% + 40px);
+    transform-origin: calc(100% - 24px) calc(100% + 40px);
     transform: translateY(12px) scale(0.94); opacity: 0; visibility: hidden; pointer-events: none;
     transition: transform 0.25s var(--ease), opacity 0.2s var(--ease), visibility 0s linear 0.25s;
   }

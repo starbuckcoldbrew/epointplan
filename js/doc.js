@@ -79,7 +79,7 @@ function watchToc(headings) {
   update();
 }
 
-// Mục lục: trên máy tính là cột trái; trên điện thoại mở bằng nút ở thanh trên hoặc nút nổi góc dưới trái.
+// Mục lục: trên máy tính là cột trái; trên điện thoại mở bằng nút ở thanh trên hoặc nút nổi góc dưới phải.
 function initDrawer() {
   const toc = document.getElementById('toc');
   const buttons = ['toc-btn', 'dock-toc'].map((id) => document.getElementById(id)).filter(Boolean);
