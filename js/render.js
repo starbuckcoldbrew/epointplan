@@ -154,7 +154,7 @@ function renderFeatures(host) {
     const layer = LAYER_LABELS[f.layer] ? chip(LAYER_LABELS[f.layer], f.layer) : '';
     return [f.name, layer, f.demo || 'Chưa', plan];
   });
-  renderTable(host, ['Tính năng', 'Nhóm', 'Đã có trong app demo', 'Kế hoạch H1'], rows, 't t--compact');
+  renderTable(host, ['Tính năng', 'Nhóm', 'Có trong demo', 'Mốc H1'], rows, 't t--compact');
 }
 
 function renderMetrics(host) {

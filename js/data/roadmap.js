@@ -1,10 +1,10 @@
-// Master Roadmap tháng 12/2026 đến 6/2027 (mục 7.2), chép từ docs/source/17-master-roadmap-t12-2026-t06-2027.md.
+// Master Roadmap tháng 12/2026 đến 6/2027 (mục 5.2), chép từ docs/source/17-master-roadmap-t12-2026-t06-2027.md.
 // Ba loại ô theo bảng gốc; loại của từng ô đoán theo chữ vì bản chia sẻ mất màu.
 
 export const MONTHS = ['T12/26', 'T01/27', 'T02/27', 'T03/27', 'T04/27', 'T05/27', 'T06/27'];
 export const HOT_FROM = 4; // T04 đến T06 là mùa nóng (chỉ số trong MONTHS)
 
-// Hai lớp roadmap (mục 7.2): ô demo và nghiên cứu là cam kết bàn giao thiết kế; ô triển khai là việc của các đội.
+// Hai lớp roadmap (mục 5.2): ô demo và nghiên cứu là cam kết bàn giao thiết kế; ô triển khai là việc của các đội.
 export const LAYERS = [
   { key: 'design', label: 'Lớp 1 · Product & Business Design, cam kết bàn giao' },
   { key: 'exec', label: 'Lớp 2 · Execution & Commercial, các đội triển khai' },
@@ -85,7 +85,7 @@ export const GROUPS = [
       } },
       { name: 'Smart Deal Hunter, săn deal tự động', cells: {
         3: ['demo', 'Demo theo dõi giá, săn deal tự động và thông báo ưu đãi điện máy, khách sạn, vé máy bay',
-          'Demo đủ ba mảng; khi triển khai, điện máy đi trước, khách sạn và vé máy bay làm khi khảo sát cho thấy khách đã có nhu cầu (mục 3.6).'],
+          'Demo đủ ba mảng; khi triển khai, điện máy đi trước, khách sạn và vé máy bay làm khi khảo sát cho thấy khách đã có nhu cầu (mục 2.6).'],
         4: ['research', 'Nghiên cứu mô hình kinh doanh và hợp tác đối tác'],
         5: ['deploy', 'Triển khai MVP'],
       } },
