@@ -5,6 +5,7 @@ import { MONTHS, HOT_FROM, KINDS, LAYERS, GROUPS } from './data/roadmap.js';
 import { BOARD, FEATURES, LAYER_LABELS, METRICS, RISKS, LEVEL_LABELS } from './data/tables.js';
 import { APP_INDEX } from './data/apps.js';
 import { appIcon, flag, iconsFor, renderAppCards } from './apps.js';
+import { renderMatrixList, renderRoadmapList } from './compact.js';
 
 const FILL_TEXT = '[cần điền]';
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -107,6 +108,7 @@ function renderMatrix(host) {
   });
   table.addEventListener('pointerleave', () => table.querySelectorAll('.is-col').forEach((node) => node.classList.remove('is-col')));
   host.append(el('div', { class: 'matrix-wrap', tabindex: '0', role: 'region', 'aria-label': 'Ma trận năng lực, cuộn ngang' }, [table]));
+  renderMatrixList(host);
 }
 
 /* Bảng quyết định từ benchmark */
@@ -209,6 +211,7 @@ function renderRoadmap(host) {
   });
   table.append(el('caption', { class: 'visually-hidden' }, ['Master Roadmap tháng 12/2026 đến 6/2027 theo mảng, hạng mục và tháng']), colgroup, el('thead', {}, [band, head]), body);
   host.append(el('div', { class: 'roadmap-wrap', tabindex: '0', role: 'region', 'aria-label': 'Roadmap, cuộn ngang' }, [table]));
+  renderRoadmapList(host);
   const legend = el('div', { class: 'rm-legend rm-legend--layers', role: 'list', 'aria-label': 'Chú giải' });
   LAYERS.forEach((layer) => {
     const items = Object.entries(KINDS).filter(([, meta]) => meta.layer === layer.key);

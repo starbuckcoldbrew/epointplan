@@ -79,24 +79,44 @@ function watchToc(headings) {
   update();
 }
 
+// Mục lục: trên máy tính là cột trái; trên điện thoại mở bằng nút ở thanh trên hoặc nút nổi góc dưới trái.
 function initDrawer() {
-  const button = document.getElementById('toc-btn');
   const toc = document.getElementById('toc');
-  if (!button || !toc) return;
-  const close = () => {
-    document.body.classList.remove('toc-open');
-    button.setAttribute('aria-expanded', 'false');
-  };
-  button.addEventListener('click', () => {
-    const open = !document.body.classList.contains('toc-open');
+  const buttons = ['toc-btn', 'dock-toc'].map((id) => document.getElementById(id)).filter(Boolean);
+  const dockLabel = document.querySelector('#dock-toc .dock-label');
+  if (!toc || !buttons.length) return;
+  const set = (open) => {
     document.body.classList.toggle('toc-open', open);
-    button.setAttribute('aria-expanded', String(open));
-  });
+    buttons.forEach((button) => button.setAttribute('aria-expanded', String(open)));
+    if (dockLabel) dockLabel.textContent = open ? 'Đóng' : 'Mục lục';
+  };
+  buttons.forEach((button) => button.addEventListener('click', (event) => {
+    event.stopPropagation();
+    set(!document.body.classList.contains('toc-open'));
+  }));
   toc.addEventListener('click', (event) => {
-    if (event.target instanceof Element && event.target.closest('a')) close();
+    if (event.target instanceof Element && event.target.closest('a')) set(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (!document.body.classList.contains('toc-open')) return;
+    if (event.target instanceof Element && event.target.closest('#toc, .dock, #toc-btn')) return;
+    set(false);
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') close();
+    if (event.key === 'Escape') set(false);
+  });
+}
+
+/* Bảng thành thẻ trên điện thoại: mỗi ô mang nhãn cột của nó */
+function labelTables() {
+  document.querySelectorAll('table.t').forEach((table) => {
+    // Tiêu đề cột có hai bản chữ (máy tính, điện thoại): thẻ trên điện thoại dùng bản điện thoại.
+    const heads = [...table.querySelectorAll('thead tr:last-child th')].map((th) => text(th.querySelector('.v-m') || th));
+    table.querySelectorAll('tbody tr').forEach((row) => {
+      [...row.cells].forEach((cell, i) => {
+        if (heads[i]) cell.setAttribute('data-label', heads[i]);
+      });
+    });
   });
 }
 
@@ -136,8 +156,10 @@ function applyAssumption(fill, label) {
 function collectFills() {
   const fills = [...document.querySelectorAll('.paper .fill')].filter((f) => !f.classList.contains('fill--sample'));
   fills.forEach((fill) => applyAssumption(fill, labelFor(fill)));
+  // Bản chữ điện thoại lặp lại chỗ trống của bản máy tính, nên chỉ đếm bản máy tính.
+  const counted = fills.filter((f) => !f.closest('.v-m'));
   document.querySelectorAll('[data-fill-count]').forEach((node) => {
-    node.textContent = String(fills.length);
+    node.textContent = String(counted.length);
   });
 }
 
@@ -195,6 +217,7 @@ function initPrint() {
 }
 
 renderAll();
+labelTables();
 enhanceAppTags();
 watchToc(buildToc());
 initDrawer();
