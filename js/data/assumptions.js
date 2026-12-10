@@ -35,7 +35,7 @@ export const ASSUMPTIONS = {
   // IV. Chỉ số (bảng số nền và mục tiêu)
   'Hộ gia đình hoạt động hàng tuần (WAH): Số nền tháng 1': ['25.000', 'Khoảng 20% của 120.000 người mở app mỗi tháng, tỷ lệ tuần trên tháng thường gặp ở app tiện ích dùng theo kỳ hoá đơn.'],
   'Hộ gia đình hoạt động hàng tuần (WAH): Mục tiêu tháng 6': ['75.000', 'Mức tham khảo gấp ba số nền; chỉ chốt nếu WAH được chọn làm chỉ số chính sau khi có dữ liệu thật.'],
-  'Monthly Energy-Active Users: Số nền tháng 1': ['110.000', 'Bằng số hiện tại ở phần Tóm tắt.'],
+  'Monthly Energy-Active Users: Số nền tháng 1': ['110.000', 'Bằng số hiện tại theo báo cáo 05/12.'],
   'Monthly Energy-Active Users: Mục tiêu tháng 6': ['180.000', 'Tăng khoảng 60%; mức tham khảo, chốt lại sau khi có số nền thật.'],
   'WAH trên Monthly Energy-Active Users: Số nền tháng 1': ['23%', '25.000 trên 110.000.'],
   'WAH trên Monthly Energy-Active Users: Mục tiêu tháng 6': ['42%', '75.000 trên 180.000.'],
