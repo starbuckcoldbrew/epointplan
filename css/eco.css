@@ -1,4 +1,4 @@
-/* Mục 2.2: hệ sinh thái ePoint – Smart Energy & Home Living Platform vẽ thành một ngôi nhà, sáu tính năng chính là sáu phòng.
+/* Mục 2.2: hệ sinh thái ePoint – Smart Energy & Home Living Platform vẽ thành một ngôi nhà, bốn nhóm tính năng là bốn phòng.
    Mái là tên sản phẩm, các tầng là từng lớp, móng là dữ liệu. */
 
 .eco {
@@ -167,24 +167,4 @@
   .eco { break-inside: avoid; }
   .eco-house { filter: none; }
   .eco-roof, .eco-ai, .eco-base, .eco-bolt { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-}
-
-/* Sáu phòng theo sáu tính năng chính: ba cột trên máy tính, hai cột trên máy tính bảng và điện thoại */
-.eco--six .eco-rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.eco--six .eco-bus { margin-left: 16.67%; margin-right: 16.67%; }
-.eco--six .eco-room:nth-child(n+4)::before { display: none; }
-.eco-room--solar { --room: var(--eco-amber); --room-bg: var(--eco-amber-bg); }
-.eco-room--d247 { --room: #C2471D; --room-bg: #FDEBE3; }
-.eco-room--evn { --room: #0B7F86; --room-bg: #E0F4F4; }
-.eco-room--pay { --room: var(--blue-deep); --room-bg: var(--blue-50); }
-.eco-room--pts { --room: var(--lime-ink); --room-bg: rgba(201, 242, 107, 0.4); }
-
-@media (max-width: 900px) {
-  .eco--six .eco-rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .eco--six .eco-bus { margin-left: 25%; margin-right: 25%; }
-  .eco--six .eco-room:nth-child(n+3)::before { display: none; }
-}
-
-@media (max-width: 359px) {
-  .eco--six .eco-rooms { grid-template-columns: minmax(0, 1fr); }
 }
