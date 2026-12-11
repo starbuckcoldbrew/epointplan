@@ -154,9 +154,9 @@ function renderFeatures(host) {
     else if (f.later) plan = el('span', {}, [chip('Để sau', 'later'), ` ${f.plan}`]);
     else if (f.trial) plan = el('span', {}, [chip('Thử nghiệm', 'merge'), ` ${f.plan}`]);
     const layer = LAYER_LABELS[f.layer] ? chip(LAYER_LABELS[f.layer], f.layer) : '';
-    return [f.name, layer, f.demo || 'Chưa', plan];
+    return [f.name, layer, plan];
   });
-  renderTable(host, ['Tính năng', 'Nhóm', 'Có trong demo', 'Mốc H1'], rows, 't t--compact');
+  renderTable(host, ['Tính năng', 'Nhóm', 'Mốc H1'], rows, 't t--compact');
 }
 
 function renderMetrics(host) {

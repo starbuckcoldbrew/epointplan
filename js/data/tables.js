@@ -43,15 +43,12 @@ export const BOARD = [
 
 // layer: nhóm trong Master Roadmap (energy | ai | service | shop | benefit | green | none)
 export const FEATURES = [
-  { name: 'Trang chủ mới: điện hôm qua, dự báo tiền điện, ngân sách', layer: 'energy', demo: 'Có', plan: 'Demo tháng 1, chạy tháng 2' },
-  { name: 'Thanh toán nhanh, nhận điểm và túi quà', layer: 'energy', demo: 'Một phần', plan: 'Chạy tháng 2 cùng App V2' },
+  { name: 'ePoint V2 (các tính năng điện cốt lõi)', layer: 'energy', demo: 'Có', plan: 'Demo tháng 1, chạy tháng 2' },
+  { name: 'Thanh toán điện toàn trình', layer: 'energy', demo: 'Một phần', plan: 'Chạy tháng 2 cùng App V2' },
   { name: 'Trợ lý AI tư vấn, chăm sóc khách hàng', layer: 'ai', demo: 'Có', plan: 'Demo tháng 1, MVP tháng 2' },
   { name: 'Grab thợ điện (Điện 24/7)', layer: 'service', demo: 'Có', plan: 'Demo tháng 2, pilot tháng 4' },
   { name: 'E solar', layer: 'service', demo: 'Có', plan: 'Demo tháng 12, pilot tháng 2' },
-  { name: 'Home Care', layer: 'service', demo: '', plan: 'Demo tháng 5' },
-  { name: 'EV Charging', layer: 'service', demo: '', plan: 'Demo tháng 6' },
   { name: 'Smart Deal Hunter (điện máy trước)', layer: 'shop', demo: 'Có', plan: 'Demo tháng 3, MVP tháng 5' },
-  { name: 'Bảo hiểm điện', layer: 'shop', demo: 'Có', plan: 'Demo tháng 6' },
   { name: 'Tích, đổi điểm online và offline', layer: 'shop', demo: 'Có', plan: 'Demo tháng 3, MVP tháng 5' },
   { name: 'Merchant App', layer: 'shop', demo: '', plan: 'Demo tháng 3, beta tháng 4' },
   { name: 'Referral, hạng thành viên', layer: 'benefit', demo: 'Có', plan: 'Demo tháng 4, chạy tháng 5' },
