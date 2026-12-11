@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/quy-mo-thi-truong", "destination": "/quy-mo-thi-truong/index.html" }
+  ]
+}
