@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quy mô thị trường sửa điện, điều hoà, tủ lạnh: nếu chiếm 20%</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f3f5f2; --surface-1: #ffffff; --surface-2: #f7f8f6;
+  --text-primary: #16201b; --text-secondary: #5f6b64; --text-tertiary: #8a948e;
+  --grid: #e3e7e4; --axis: #c3cbc6; --faded: #e8ece9;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  --accent: #0b7a4b; --hero: #0b7a4b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #111312; --surface-1: #191919; --surface-2: #222423;
+    --text-primary: #efefef; --text-secondary: #a3aaa6; --text-tertiary: #7c847f;
+    --grid: #333634; --axis: #4d524f; --faded: #2b2e2c;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+    --accent: #3fcf8e; --hero: #12603d;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-0: #111312; --surface-1: #191919; --surface-2: #222423;
+  --text-primary: #efefef; --text-secondary: #a3aaa6; --text-tertiary: #7c847f;
+  --grid: #333634; --axis: #4d524f; --faded: #2b2e2c;
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+  --accent: #3fcf8e; --hero: #12603d;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+.viz-root { background: var(--surface-0); color: var(--text-primary); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; padding: 28px 18px 44px; }
+main { max-width: 1080px; margin: 0 auto; }
+.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 6px; }
+h1 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.2rem); line-height: 1.15; margin: 0 0 8px; letter-spacing: -.01em; }
+.lede { color: var(--text-secondary); margin: 0 0 22px; max-width: 62ch; }
+.card { background: var(--surface-1); border-radius: 18px; padding: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+.tile { background: var(--surface-1); border-radius: 16px; padding: 16px 16px 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.tile .k { font-size: .82rem; color: var(--text-secondary); }
+.tile .v { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); font-weight: 750; letter-spacing: -.02em; line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+.tile .u { font-size: .95rem; font-weight: 600; color: var(--text-secondary); margin-left: 3px; }
+.tile .s { font-size: .8rem; color: var(--text-tertiary); }
+.tile.hero { background: var(--hero); color: #fff; }
+.tile.hero .k, .tile.hero .s, .tile.hero .u { color: rgba(255,255,255,.86); }
+.grid2 { display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; margin-bottom: 14px; }
+h2 { font-size: 1rem; margin: 0 0 4px; }
+.cap { color: var(--text-secondary); font-size: .85rem; margin: 0 0 14px; }
+.waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 360px; }
+.waffle i { aspect-ratio: 1; border-radius: 4px; display: block; transition: opacity .25s, transform .25s; }
+.waffle i.off { opacity: .22; }
+.wleg { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: .84rem; }
+.wleg span { display: inline-flex; align-items: center; gap: 6px; }
+.wleg b { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.wleg .dim { opacity: .3; }
+.rows { display: grid; gap: 14px; }
+.row .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: .9rem; }
+.row .name { font-weight: 650; display: inline-flex; align-items: center; gap: 8px; }
+.row .name b { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.row .amt { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; }
+.row .amt small { font-weight: 500; color: var(--text-secondary); font-size: .78rem; }
+.row.total { border-top: 1px solid var(--grid); padding-top: 12px; }
+.row.total .amt { font-size: 1.05rem; color: var(--accent); }
+.bar { height: 22px; background: var(--faded); border-radius: 6px; margin: 6px 0 4px; position: relative; overflow: hidden; }
+.bar .rev { position: absolute; inset: 0 auto 0 0; border-radius: 6px; opacity: .35; transition: width .3s; }
+.bar .pro { position: absolute; inset: 0 auto 0 0; border-radius: 6px; transition: width .3s; }
+.row .meta { font-size: .78rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.barkey { display: flex; gap: 14px; font-size: .78rem; color: var(--text-secondary); margin-top: 12px; }
+.barkey span { display: inline-flex; align-items: center; gap: 6px; }
+.barkey b { width: 18px; height: 10px; border-radius: 3px; background: var(--text-secondary); display: inline-block; }
+.barkey b.l { opacity: .35; }
+figure { margin: 0; position: relative; }
+svg { width: 100%; height: auto; display: block; overflow: visible; }
+svg text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-2); color: var(--text-primary); border: 1px solid var(--grid); border-radius: 10px; padding: 8px 10px; font-size: .82rem; box-shadow: 0 6px 18px rgba(0,0,0,.12); opacity: 0; transition: opacity .12s; white-space: nowrap; z-index: 2; }
+.tip strong { display: block; margin-bottom: 2px; }
+.tip i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 14px; }
+.ctl label { display: flex; justify-content: space-between; font-size: .84rem; color: var(--text-secondary); margin-bottom: 6px; }
+.ctl label output { color: var(--text-primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ctl input { width: 100%; accent-color: var(--accent); }
+.ctl small { display: block; color: var(--text-tertiary); font-size: .74rem; margin-top: 4px; line-height: 1.35; }
+.note { font-size: .8rem; color: var(--text-secondary); margin-top: 16px; line-height: 1.5; }
+.note b { color: var(--text-primary); }
+details { margin-top: 12px; font-size: .84rem; }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; font-variant-numeric: tabular-nums; }
+th, td { padding: 5px 6px; border-bottom: 1px solid var(--grid); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+@media (max-width: 820px) {
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .grid2 { grid-template-columns: 1fr; }
+  .controls { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+  <p class="eyebrow"><a href="/" style="color:inherit;text-decoration:none">← Chiến lược H1/2027</a> · Điện 24/7 · Quy mô thị trường</p>
+  <h1 id="title">Chiếm 20% nhu cầu sửa điện, điều hoà, tủ lạnh trên Google: khoảng 121 tỷ đồng lợi nhuận mỗi năm</h1>
+  <p class="lede">Thị trường đo bằng lượt tìm Google ở Việt Nam trong 12 tháng (12/2025–11/2026), lấy qua DataForSEO. Giả định: <span id="lede-a"></span></p>
+
+  <section class="tiles" aria-label="Số chính">
+    <div class="tile"><div class="k">Thị trường mỗi năm</div><div class="v" id="t-mkt">–</div><div class="s" id="t-mkt-s">–</div></div>
+    <div class="tile"><div class="k" id="t-jobs-k">Đơn nếu chiếm 20%</div><div class="v" id="t-jobs">–</div><div class="s" id="t-jobs-s">–</div></div>
+    <div class="tile"><div class="k">Doanh thu mỗi năm</div><div class="v" id="t-rev">–</div><div class="s" id="t-rev-s">–</div></div>
+    <div class="tile hero"><div class="k">Lợi nhuận mỗi năm</div><div class="v" id="t-pro">–</div><div class="s" id="t-pro-s">–</div></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2 id="w-h">20 trên 100 ô là phần của ePoint</h2>
+      <p class="cap">Mỗi ô là 1% thị trường, tô màu theo dịch vụ.</p>
+      <div class="waffle" id="waffle" role="img" aria-label="Biểu đồ 100 ô, phần được chiếm tô đậm"></div>
+      <div class="wleg" id="wleg"></div>
+    </div>
+    <div class="card">
+      <h2>Lợi nhuận theo dịch vụ</h2>
+      <p class="cap">Trung bình mỗi tháng và cả năm. Thanh đậm là lợi nhuận, phần nhạt phía sau là doanh thu.</p>
+      <div class="rows" id="rows"></div>
+      <div class="barkey"><span><b></b>Lợi nhuận</span><span><b class="l"></b>Doanh thu</span></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:14px">
+    <h2 id="m-h">Lợi nhuận theo tháng</h2>
+    <p class="cap" id="m-cap">Tháng 4 cao gấp khoảng 2,7 lần tháng 9, vì điều hoà vào mùa nóng.</p>
+    <figure id="fm">
+      <svg role="img" aria-label="Cột chồng lợi nhuận theo tháng của ba dịch vụ"></svg>
+      <div class="tip"></div>
+    </figure>
+    <div class="wleg" id="mleg"></div>
+  </section>
+
+  <section class="card">
+    <h2>Đổi giả định</h2>
+    <div class="controls">
+      <div class="ctl"><label for="c-share">Phần chiếm được <output id="o-share"></output></label><input id="c-share" type="range" min="1" max="50" step="1" value="20"></div>
+      <div class="ctl"><label for="c-price">Giá mỗi đơn <output id="o-price"></output></label><input id="c-price" type="range" min="100000" max="1000000" step="50000" value="350000"></div>
+      <div class="ctl"><label for="c-profit">Lãi mỗi đơn <output id="o-profit"></output></label><input id="c-profit" type="range" min="20000" max="500000" step="10000" value="100000"></div>
+      <div class="ctl"><label for="c-conv">Lượt tìm thành đơn <output id="o-conv"></output></label><input id="c-conv" type="range" min="5" max="100" step="5" value="50"><small>100% nghĩa là mỗi lượt tìm là một đơn. Thực tế thấp hơn nhiều: một người tìm vài lần, nhiều người chỉ xem giá.</small></div>
+    </div>
+    <p class="note"><b>Cách tính:</b> đơn = lượt tìm 12 tháng × tỷ lệ thành đơn × phần chiếm được; doanh thu = đơn × giá; lợi nhuận = đơn × lãi mỗi đơn.<br>
+    <b>Thị trường gồm:</b> 728 cụm về điều hoà/máy lạnh, 318 cụm về tủ lạnh, 373 cụm về sửa điện nhà, đã gộp biến thể trùng. Không tính "điện lạnh" chung, đồ điện gia dụng, tra mất điện.<br>
+    <b>Lưu ý:</b> Google chỉ là một kênh. Người Việt còn gọi thợ quen, hỏi qua Zalo, Facebook, nên nhu cầu thật có thể lớn hơn. Ngược lại, không phải lượt tìm nào cũng thành đơn, và Google Ads làm tròn số theo bậc.<br>
+    Nguồn: Google Ads và Google Trends qua DataForSEO, Việt Nam, tiếng Việt, kéo ngày 11/12/2026.</p>
+    <details><summary>Xem bảng số theo tháng</summary><table id="tbl"></table></details>
+  </section>
+</main>
+</div>
+<script>
+const th = new URLSearchParams(location.search).get('theme'); if (th) document.documentElement.dataset.theme = th;
+const MONTHS = [{"thang":"2025-12","dieuhoa":169300,"tulanh":223290,"dien":56870},{"thang":"2026-01","dieuhoa":213250,"tulanh":206470,"dien":54970},{"thang":"2026-02","dieuhoa":160510,"tulanh":168710,"dien":40140},{"thang":"2026-03","dieuhoa":374300,"tulanh":216500,"dien":57240},{"thang":"2026-04","dieuhoa":515930,"tulanh":287430,"dien":65350},{"thang":"2026-05","dieuhoa":463800,"tulanh":213560,"dien":75580},{"thang":"2026-06","dieuhoa":338040,"tulanh":187680,"dien":71930},{"thang":"2026-07","dieuhoa":216420,"tulanh":162780,"dien":69570},{"thang":"2026-08","dieuhoa":184940,"tulanh":159790,"dien":53870},{"thang":"2026-09","dieuhoa":151740,"tulanh":117480,"dien":51670},{"thang":"2026-10","dieuhoa":158030,"tulanh":142820,"dien":50140},{"thang":"2026-11","dieuhoa":160900,"tulanh":155140,"dien":50830}];
+const SV = [
+  { k: 'dieuhoa', n: 'Điều hoà, máy lạnh', c: 'var(--series-1)' },
+  { k: 'tulanh', n: 'Tủ lạnh', c: 'var(--series-2)' },
+  { k: 'dien', n: 'Sửa điện nhà', c: 'var(--series-3)' },
+];
+const YEAR = Object.fromEntries(SV.map((s) => [s.k, MONTHS.reduce((a, m) => a + m[s.k], 0)]));
+const TOTAL = SV.reduce((a, s) => a + YEAR[s.k], 0);
+const $ = (id) => document.getElementById(id);
+const nf = (n, d = 0) => n.toLocaleString('vi-VN', { maximumFractionDigits: d, minimumFractionDigits: d });
+const vnd = (n) => n >= 1e9 ? nf(n / 1e9, n >= 1e11 ? 0 : n >= 1e10 ? 1 : 2) + ' tỷ' : nf(n / 1e6, 0) + ' triệu';
+const axis = (v) => v >= 1e9 ? nf(v / 1e9, v % 1e9 ? 1 : 0) + ' tỷ' : nf(v / 1e6, 0) + ' triệu';
+const qty = (n) => n >= 1e6 ? nf(n / 1e6, 2) + ' triệu' : n >= 1e3 ? nf(n / 1e3, 0) + ' nghìn' : nf(n);
+const split = (s) => { const m = s.match(/^([\d.,]+)\s(.*)$/); return m ? m[1] + '<span class="u">' + m[2] + '</span>' : s; };
+
+// Waffle: 100 ô theo tỷ lệ dịch vụ (làm tròn theo phần dư lớn nhất)
+function cells() {
+  const raw = SV.map((s) => (YEAR[s.k] / TOTAL) * 100), fl = raw.map(Math.floor);
+  let left = 100 - fl.reduce((a, b) => a + b, 0);
+  raw.map((r, i) => [r - fl[i], i]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, i]) => fl[i]++);
+  return fl;
+}
+const CELLS = cells();
+function drawWaffle(share) {
+  const w = $('waffle'); w.innerHTML = '';
+  // phần chiếm chia theo tỷ lệ dịch vụ
+  const on = CELLS.map((c) => Math.round((c * share) / 100));
+  let diff = share - on.reduce((a, b) => a + b, 0); on[0] += diff;
+  SV.forEach((s, i) => { for (let j = 0; j < CELLS[i]; j++) { const e = document.createElement('i'); e.style.background = s.c; if (j >= on[i]) e.className = 'off'; w.appendChild(e); } });
+  $('w-h').textContent = share + ' trên 100 ô là phần của ePoint';
+  $('wleg').innerHTML = SV.map((s, i) => '<span><b style="background:' + s.c + '"></b>' + s.n + ' ' + CELLS[i] + '%</span>').join('') + '<span><b class="dim" style="background:var(--text-secondary)"></b>Phần còn lại</span>';
+}
+
+function drawRows(jobsOf, price, profit) {
+  const maxRev = Math.max(...SV.map((s) => jobsOf(s.k) * price));
+  $('rows').innerHTML = SV.map((s) => {
+    const j = jobsOf(s.k), r = j * price, p = j * profit;
+    return '<div class="row"><div class="top"><span class="name"><b style="background:' + s.c + '"></b>' + s.n + '</span><span class="amt">' + vnd(p / 12) + ' đ<small>/tháng</small> · ' + vnd(p) + ' đ<small>/năm</small></span></div>' +
+      '<div class="bar"><div class="rev" style="width:' + (r / maxRev) * 100 + '%;background:' + s.c + '"></div><div class="pro" style="width:' + (p / maxRev) * 100 + '%;background:' + s.c + '"></div></div>' +
+      '<div class="meta">' + qty(YEAR[s.k]) + ' lượt tìm · ' + qty(j / 12) + ' đơn/tháng · doanh thu ' + vnd(r / 12) + ' đ/tháng, ' + vnd(r) + ' đ/năm</div></div>';
+  }).join('') + (() => { const j = SV.reduce((a, s) => a + jobsOf(s.k), 0); return '<div class="row total"><div class="top"><span class="name">Cả ba dịch vụ</span><span class="amt">' + vnd((j * profit) / 12) + ' đ<small>/tháng</small> · ' + vnd(j * profit) + ' đ<small>/năm</small></span></div><div class="meta">' + qty(j / 12) + ' đơn/tháng · doanh thu ' + vnd((j * price) / 12) + ' đ/tháng, ' + vnd(j * price) + ' đ/năm</div></div>'; })();
+}
+
+function drawMonths(k) {
+  const fig = $('fm'), svg = fig.querySelector('svg'), tip = fig.querySelector('.tip');
+  svg.innerHTML = '';
+  const W = 1000, H = 300, P = { l: 56, r: 8, t: 12, b: 28 };
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const tot = MONTHS.map((m) => SV.reduce((a, s) => a + m[s.k] * k, 0));
+  const max = Math.max(...tot);
+  const steps = [2e8, 5e8, 1e9, 2e9, 5e9, 1e10, 2e10, 5e10, 1e11, 2e11];
+  const step = steps.find((s) => max / s <= 5) || 2e11, top = Math.ceil(max / step) * step;
+  const y = (v) => H - P.b - (v / top) * (H - P.t - P.b);
+  const bw = (W - P.l - P.r) / MONTHS.length, gap = Math.min(18, bw * 0.28);
+  const ns = 'http://www.w3.org/2000/svg';
+  const el = (t, a, txt) => { const e = document.createElementNS(ns, t); for (const q in a) e.setAttribute(q, a[q]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; };
+  for (let v = 0; v <= top; v += step) {
+    el('line', { x1: P.l, x2: W - P.r, y1: y(v), y2: y(v), stroke: v ? 'var(--grid)' : 'var(--axis)' });
+    el('text', { x: P.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, v ? axis(v) : '0');
+  }
+  MONTHS.forEach((m, i) => {
+    const x = P.l + i * bw + gap / 2, w = bw - gap;
+    let acc = 0;
+    SV.forEach((s, j) => {
+      const v = m[s.k] * k, y0 = y(acc), y1 = y(acc + v);
+      const h = Math.max(0, y0 - y1 - (j ? 2 : 0));
+      if (j === SV.length - 1) {
+        const r = Math.min(4, h, w / 2);
+        el('path', { d: 'M' + x + ' ' + (y0 - (j ? 2 : 0)) + 'V' + (y1 + r) + 'Q' + x + ' ' + y1 + ' ' + (x + r) + ' ' + y1 + 'H' + (x + w - r) + 'Q' + (x + w) + ' ' + y1 + ' ' + (x + w) + ' ' + (y1 + r) + 'V' + (y0 - (j ? 2 : 0)) + 'Z', fill: s.c });
+      } else el('rect', { x, y: y1, width: w, height: h, fill: s.c });
+      acc += v;
+    });
+    if (i === tot.indexOf(max)) el('text', { x: x + w / 2, y: y(tot[i]) - 6, 'text-anchor': 'middle', style: 'fill:var(--text-primary);font-weight:700' }, vnd(tot[i]));
+    el('text', { x: x + w / 2, y: H - 9, 'text-anchor': 'middle' }, 'T' + (+m.thang.slice(5)) + '/' + m.thang.slice(2, 4));
+    const hit = el('rect', { x: P.l + i * bw, y: P.t, width: bw, height: H - P.t - P.b, fill: 'transparent' });
+    const show = () => {
+      tip.innerHTML = '<strong>Tháng ' + (+m.thang.slice(5)) + '/' + m.thang.slice(0, 4) + ': ' + vnd(tot[i]) + ' đ</strong>' + SV.map((s) => '<div><i style="background:' + s.c + '"></i>' + s.n + ': ' + vnd(m[s.k] * k) + ' đ</div>').join('');
+      const b = svg.getBoundingClientRect(), fb = fig.getBoundingClientRect();
+      const fx = ((P.l + (i + 0.5) * bw) / W) * b.width + (b.left - fb.left);
+      tip.style.left = (fx > fb.width * 0.6 ? fx - tip.offsetWidth - 14 : fx + 14) + 'px';
+      tip.style.top = '8px'; tip.style.opacity = 1;
+    };
+    hit.addEventListener('pointerenter', show); hit.addEventListener('pointerdown', show);
+    hit.addEventListener('pointerleave', () => (tip.style.opacity = 0));
+  });
+  const lo = Math.min(...tot);
+  $('m-cap').textContent = 'Tháng cao nhất gấp khoảng ' + nf(max / lo, 1) + ' lần tháng thấp nhất, chủ yếu do điều hoà vào mùa nóng tháng 3–6.';
+  $('mleg').innerHTML = SV.map((s) => '<span><b style="background:' + s.c + '"></b>' + s.n + '</span>').join('');
+  $('tbl').innerHTML = '<thead><tr><th>Tháng</th>' + SV.map((s) => '<th>' + s.n + ' (lượt)</th>').join('') + '<th>Lợi nhuận</th></tr></thead><tbody>' +
+    MONTHS.map((m, i) => '<tr><td>' + m.thang + '</td>' + SV.map((s) => '<td>' + nf(m[s.k]) + '</td>').join('') + '<td>' + vnd(tot[i]) + ' đ</td></tr>').join('') + '</tbody>';
+}
+
+function update() {
+  const share = +$('c-share').value, price = +$('c-price').value, profit = Math.min(+$('c-profit').value, price), conv = +$('c-conv').value;
+  $('o-share').textContent = share + '%'; $('o-price').textContent = nf(price) + ' đ'; $('o-profit').textContent = nf(profit) + ' đ'; $('o-conv').textContent = conv + '%';
+  const k = (conv / 100) * (share / 100);
+  const jobsOf = (key) => YEAR[key] * k, jobs = TOTAL * k;
+  $('t-mkt').innerHTML = split(qty(TOTAL)); $('t-mkt-s').textContent = 'lượt tìm · khoảng ' + qty(TOTAL / 12) + ' mỗi tháng';
+  $('t-jobs-k').textContent = 'Đơn nếu chiếm ' + share + '%';
+  $('t-jobs').innerHTML = split(qty(jobs)); $('t-jobs-s').textContent = 'khoảng ' + qty(jobs / 12) + ' đơn mỗi tháng';
+  $('t-rev').innerHTML = split(vnd(jobs * price) + ' đ'); $('t-rev-s').textContent = 'khoảng ' + vnd((jobs * price) / 12) + ' đ mỗi tháng';
+  $('t-pro').innerHTML = split(vnd(jobs * profit) + ' đ'); $('t-pro-s').textContent = 'khoảng ' + vnd((jobs * profit) / 12) + ' đ mỗi tháng';
+  $('title').textContent = 'Chiếm ' + share + '% nhu cầu sửa điện, điều hoà, tủ lạnh trên Google: khoảng ' + vnd(jobs * profit) + ' đồng lợi nhuận mỗi năm';
+  drawWaffle(share); drawRows(jobsOf, price, profit); drawMonths(k * profit);
+  $('m-h').textContent = 'Lợi nhuận theo tháng, nếu chiếm ' + share + '%';
+  $('lede-a').textContent = 'chiếm ' + share + '% thị trường, ' + conv + '% lượt tìm thành đơn, mỗi đơn giá ' + nf(price) + ' đ, sau khi trả công thợ còn lãi ' + nf(profit) + ' đ.';
+}
+['c-share', 'c-price', 'c-profit', 'c-conv'].forEach((id) => $(id).addEventListener('input', update));
+update();
+</script>
+</body>
+</html>
