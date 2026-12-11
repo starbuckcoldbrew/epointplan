@@ -46,7 +46,7 @@ export const FEATURES = [
   { name: 'ePoint V2 (các tính năng điện cốt lõi)', layer: 'energy', demo: 'Có', plan: 'Demo tháng 1, chạy tháng 2' },
   { name: 'Thanh toán điện toàn trình', layer: 'energy', demo: 'Một phần', plan: 'Chạy tháng 2 cùng App V2' },
   { name: 'Trợ lý AI tư vấn, chăm sóc khách hàng', layer: 'ai', demo: 'Có', plan: 'Demo tháng 1, MVP tháng 2' },
-  { name: 'Grab thợ điện (Điện 24/7)', layer: 'service', demo: 'Có', plan: 'Demo tháng 2, pilot tháng 4' },
+  { name: 'Grab thợ điện (Điện 24/7)', layer: 'service', demo: 'Có', plan: 'Demo tháng 12, mô hình kinh doanh tháng 1, pilot tháng 4' },
   { name: 'E solar', layer: 'service', demo: 'Có', plan: 'Demo tháng 12, pilot tháng 2' },
   { name: 'Smart Deal Hunter (điện máy trước)', layer: 'shop', demo: 'Có', plan: 'Demo tháng 3, MVP tháng 5' },
   { name: 'Tích, đổi điểm online và offline', layer: 'shop', demo: 'Có', plan: 'Demo tháng 3, MVP tháng 5' },

@@ -1,4 +1,4 @@
-// Roadmap mục 5.1: xếp theo các nhóm của hình hệ sinh thái mục 2.2 (góp ý 11/12/2026); mốc lấy từ Master Roadmap tháng 12/2026 đến 6/2027
+// Roadmap mục 5.1: nhóm theo hình hệ sinh thái mục 2.2, hạng mục theo danh mục tính năng mục 2.6 (góp ý 11/12/2026); mốc lấy từ Master Roadmap tháng 12/2026 đến 6/2027
 // (docs/source/17-master-roadmap-t12-2026-t06-2027.md). Ô có ghi chú "Đề xuất" chưa có trong Master Roadmap.
 // Ba loại ô theo bảng gốc; loại của từng ô đoán theo chữ vì bản chia sẻ mất màu.
 
@@ -19,6 +19,7 @@ export const KINDS = {
 
 // Mỗi hạng mục: cells là đối tượng { chỉ số tháng: [loại, câu việc, ghi chú?] }.
 const PROPOSED = 'Đề xuất, chưa có trong Master Roadmap.';
+const EARLY = 'Đưa lên sớm hai tháng so với Master Roadmap.';
 
 export const GROUPS = [
   {
@@ -35,9 +36,13 @@ export const GROUPS = [
     code: '01',
     name: 'Smart Energy, giá trị cốt lõi',
     items: [
-      { name: 'App V2, thanh toán điện toàn trình', cells: {
-        1: ['demo', 'Demo UI/UX, tính năng điện cốt lõi, tối ưu thanh toán điện và tiện ích cơ bản'],
+      { name: 'ePoint V2 (các tính năng điện cốt lõi)', cells: {
+        1: ['demo', 'Demo UI/UX, tính năng điện cốt lõi và tiện ích cơ bản'],
         2: ['deploy', 'Triển khai App V2'],
+      } },
+      { name: 'Thanh toán điện toàn trình', cells: {
+        1: ['demo', 'Demo tối ưu thanh toán điện trong App V2'],
+        2: ['deploy', 'Chạy cùng App V2'],
       } },
     ],
   },
@@ -45,14 +50,14 @@ export const GROUPS = [
     code: '02',
     name: 'Energy Services, dịch vụ năng lượng',
     items: [
-      { name: 'Solar', cells: {
+      { name: 'E solar', cells: {
         0: ['demo', 'Demo Solar'],
         1: ['research', 'Mô hình kinh doanh, pricing, sales kit và tools'],
         2: ['deploy', 'Pilot kinh doanh'],
       } },
-      { name: 'Điện 24/7', cells: {
-        2: ['demo', 'Demo đặt dịch vụ theo lần và thuê bao tháng'],
-        3: ['research', 'Mô hình kinh doanh, pricing, sales kit và tools'],
+      { name: 'Grab thợ điện (Điện 24/7)', cells: {
+        0: ['demo', 'Demo đặt dịch vụ theo lần và thuê bao tháng', EARLY],
+        1: ['research', 'Mô hình kinh doanh, pricing, sales kit và tools', EARLY],
         4: ['deploy', 'Pilot dịch vụ'],
       } },
       { name: 'Đồng hành cùng các mục tiêu của EVN', cells: {
@@ -66,7 +71,7 @@ export const GROUPS = [
     code: '03',
     name: 'AI First',
     items: [
-      { name: 'AI CSKH và bán hàng', cells: {
+      { name: 'Trợ lý AI tư vấn, chăm sóc khách hàng', cells: {
         1: ['demo', 'Demo AI tư vấn, chăm sóc khách hàng, gợi ý dịch vụ và ưu đãi phù hợp'],
         2: ['deploy', 'Triển khai AI MVP'],
       } },
@@ -76,16 +81,16 @@ export const GROUPS = [
     code: '04',
     name: 'Loyalty & Shopping',
     items: [
-      { name: 'Loyalty', cells: {
+      { name: 'Tích, đổi điểm online và offline', cells: {
         3: ['demo', 'Demo tích, đổi điểm online và offline'],
         4: ['research', 'Mô hình kinh doanh, cơ chế điểm, pricing và chính sách merchant'],
         5: ['deploy', 'Triển khai MVP'],
       } },
-      { name: 'Merchant App và Dashboard', cells: {
+      { name: 'Merchant App', cells: {
         3: ['demo', 'Demo Merchant App, Portal và Dashboard'],
         4: ['deploy', 'Triển khai beta'],
       } },
-      { name: 'Smart Deal Hunter, săn deal tự động', cells: {
+      { name: 'Smart Deal Hunter (điện máy trước)', cells: {
         3: ['demo', 'Demo theo dõi giá, săn deal tự động và thông báo ưu đãi điện máy, khách sạn, vé máy bay'],
         4: ['research', 'Nghiên cứu mô hình kinh doanh và hợp tác đối tác'],
         5: ['deploy', 'Triển khai MVP'],
@@ -96,16 +101,15 @@ export const GROUPS = [
     code: '05',
     name: 'Membership',
     items: [
-      { name: 'Referral', cells: {
-        4: ['demo', 'Demo Referral và chính sách thưởng'],
-        5: ['deploy', 'Triển khai Referral'],
-      } },
-      { name: 'Hạng thành viên', cells: {
-        4: ['demo', 'Demo và chính sách phân hạng, quyền lợi'],
-        5: ['deploy', 'Triển khai Membership'],
+      { name: 'Referral, hạng thành viên', cells: {
+        4: ['demo', 'Demo Referral, chính sách thưởng, phân hạng và quyền lợi'],
+        5: ['deploy', 'Triển khai Referral và Membership'],
       } },
       { name: 'Minigame', cells: {
         6: ['demo', 'Demo minigame và cơ chế tương tác'],
+      } },
+      { name: 'Tiết kiệm có thưởng, xếp hạng phường', cells: {
+        3: ['demo', 'Thử nghiệm sau khi App V2 chạy', PROPOSED],
       } },
     ],
   },
@@ -113,13 +117,9 @@ export const GROUPS = [
     code: '06',
     name: 'Sống xanh',
     items: [
-      { name: 'Carbon Footprint', cells: {
-        5: ['demo', 'Demo Carbon Footprint'],
-        6: ['deploy', 'Triển khai MVP'],
-      } },
-      { name: 'Green Challenge', cells: {
-        5: ['demo', 'Demo Green Challenge và cơ chế thưởng'],
-        6: ['deploy', 'Pilot chương trình'],
+      { name: 'Carbon Footprint, Green Challenge', cells: {
+        5: ['demo', 'Demo Carbon Footprint, Green Challenge và cơ chế thưởng'],
+        6: ['deploy', 'Chạy thử MVP và chương trình'],
       } },
     ],
   },
@@ -144,24 +144,6 @@ export const GROUPS = [
       { name: 'Dashboard phòng ban', cells: {
         2: ['demo', 'Demo Dashboard Marketing, Sales và Vận hành'],
         3: ['deploy', 'Triển khai Dashboard'],
-      } },
-    ],
-  },
-  {
-    code: '08',
-    name: 'Hạng mục khác trong Master Roadmap',
-    items: [
-      { name: 'Home Care, chăm sóc thiết bị gia đình', cells: {
-        5: ['demo', 'Demo đặt dịch vụ vệ sinh điều hoà, máy giặt và bảo dưỡng thiết bị'],
-      } },
-      { name: 'EV Charging Services, dịch vụ trạm sạc', cells: {
-        6: ['demo', 'Demo tìm trạm sạc gần đây, cho thuê trạm sạc, lắp đặt trạm sạc tại nhà'],
-      } },
-      { name: 'Insurance, bảo hiểm', cells: {
-        6: ['demo', 'Demo tư vấn và mua bảo hiểm điện, cháy nổ, nhà ở'],
-      } },
-      { name: 'Website V2', cells: {
-        3: ['demo', 'Demo Website V2'],
       } },
     ],
   },
