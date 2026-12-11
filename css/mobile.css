@@ -15,7 +15,7 @@
   .toc ol ol:not(:has(li:not(.m-hide))) { display: none !important; }
 
   /* Bìa: chỉ giữ tên và tiêu đề */
-  .cover-lede, .cover-meta { display: none; }
+  .cover-lede { display: none; }
 
   /* Chữ và khoảng cách */
   body { font-size: 16px; line-height: 1.6; }
